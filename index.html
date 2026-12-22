@@ -1,1042 +1,355 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JORDAN TAXI TOURS | رحلات الأردن الخاصة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f8f2ec;
-      --surface: #ffffff;
-      --primary: #b85d3b;
-      --primary-dark: #8f4226;
-      --gold: #e09f3e;
-      --accent: #231118;
-      --accent-soft: #2c3e35;
-      --text: #241d1b;
-      --muted: #685a52;
-      --border: #e6d8cc;
-      --radius: 22px;
-      --shadow: 0 18px 44px rgba(35, 17, 24, 0.09);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background:
-        radial-gradient(circle at 85% 8%, rgba(184, 93, 59, 0.08), transparent 36%),
-        radial-gradient(circle at 10% 45%, rgba(44, 62, 53, 0.06), transparent 40%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.75;
-      overflow-x: hidden;
-    }
-
-    /* الهيدر الداكن مع الشعار الدائري */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background: rgba(35, 17, 24, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(224, 159, 62, 0.22);
-      padding: 12px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: #f5efe8;
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      direction: ltr;
-    }
-
-    .logo-img {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      background: #3a1d28;
-      flex-shrink: 0;
-      box-shadow: 0 0 0 3px rgba(224, 159, 62, 0.14);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: #f5efe8;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: #e69d7e;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff !important;
-      padding: 11px 24px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-      box-shadow: 0 10px 24px rgba(184, 93, 59, 0.28);
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.04);
-    }
-
-    .btn-ghost {
-      background: #f4e8de;
-      color: var(--accent) !important;
-      box-shadow: none;
-      border: 1px solid var(--border);
-    }
-
-    .btn-ghost:hover {
-      background: #e9d8ca;
-      filter: none;
-    }
-
-    /* الهيرو */
-    .hero {
-      padding: 96px 5% 84px;
-      text-align: center;
-      background:
-        radial-gradient(circle at 50% 15%, rgba(224, 159, 62, 0.22), transparent 55%),
-        linear-gradient(155deg, rgba(35, 17, 24, 0.9), rgba(44, 62, 53, 0.84)),
-        url('https://images.unsplash.com/photo-1580834341580-8c17a3a630ca?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
-      color: #fff;
-      border-bottom-left-radius: 40px;
-      border-bottom-right-radius: 40px;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(245, 239, 232, 0.12);
-      border: 1px solid rgba(224, 159, 62, 0.45);
-      color: #f8e5cc;
-      padding: 6px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.15rem, 5.2vw, 3.6rem);
-      font-weight: 900;
-      line-height: 1.24;
-      margin-bottom: 16px;
-    }
-
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 32px;
-      font-size: 1.1rem;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    /* شريط المزايا */
-    .trust-strip {
-      max-width: 1120px;
-      margin: -36px auto 0;
-      padding: 0 5%;
-      position: relative;
-      z-index: 10;
-    }
-
-    .trust-grid {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      padding: 20px 24px;
-      gap: 18px;
-    }
-
-    .trust-item {
-      padding-right: 14px;
-      border-right: 3px solid var(--gold);
-    }
-
-    .trust-item strong {
-      display: block;
-      color: var(--accent);
-      font-size: 1rem;
-    }
-
-    .trust-item span {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* الأقسام */
-    section {
-      padding: 80px 5%;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
-    .section-title h2 {
-      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
-      color: var(--accent);
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    .section-title p {
-      color: var(--muted);
-    }
-
-    /* عارض البرامج التفاعلي (برنامج واحد + فيديو البترا فقط) */
-    .switcher-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-
-    .program-tab {
-      background: var(--surface);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.94rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .program-tab.active,
-    .program-tab:hover {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .showcase-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      transform-style: preserve-3d;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      will-change: transform;
-    }
-
-    .showcase-card.is-tilting {
-      box-shadow: 0 26px 52px rgba(35, 17, 24, 0.18);
-    }
-
-    .media-frame {
-      position: relative;
-      min-height: 360px;
-      background: #180d12;
-      overflow: hidden;
-    }
-
-    .media-frame video {
-      width: 100%;
-      height: 100%;
-      min-height: 360px;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-
-    .media-badge {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: rgba(35, 17, 24, 0.8);
-      color: #f8e5cc;
-      border: 1px solid rgba(224, 159, 62, 0.45);
-      border-radius: 999px;
-      padding: 5px 13px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      backdrop-filter: blur(6px);
-    }
-
-    .mute-btn {
-      position: absolute;
-      bottom: 14px;
-      left: 14px;
-      background: rgba(35, 17, 24, 0.82);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-    }
-
-    .showcase-body {
-      padding: 34px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .duration-pill {
-      display: inline-block;
-      background: #f8efe7;
-      color: var(--primary-dark);
-      border: 1px solid #ebd5c3;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .showcase-body h3 {
-      font-size: 1.7rem;
-      color: var(--accent);
-      font-weight: 900;
-      margin-bottom: 10px;
-    }
-
-    .showcase-body p {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .highlights {
-      list-style: none;
-      display: grid;
-      gap: 9px;
-      margin-top: 16px;
-    }
-
-    .highlights li {
-      font-size: 0.93rem;
-      color: var(--accent-soft);
-      font-weight: 700;
-    }
-
-    .highlights li::before {
-      content: "✓ ";
-      color: var(--primary);
-      font-weight: 900;
-    }
-
-    .showcase-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .nav-arrows {
-      display: flex;
-      gap: 8px;
-    }
-
-    /* خط السير */
-    .timeline {
-      position: relative;
-      max-width: 820px;
-      margin: 0 auto;
-      padding-right: 30px;
-      border-right: 3px dashed var(--primary);
-    }
-
-    .step {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 26px;
-      margin-bottom: 22px;
-      box-shadow: 0 10px 26px rgba(35, 17, 24, 0.05);
-      opacity: 0;
-      transform: translateY(18px);
-      transition: all 0.5s ease;
-    }
-
-    .step.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .step::before {
-      content: '';
-      position: absolute;
-      right: -39px;
-      top: 26px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--primary);
-      border: 3px solid var(--bg);
-    }
-
-    .step h3 {
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    /* نموذج الحجز */
-    .booking-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 38px 30px;
-      max-width: 760px;
-      margin: 0 auto;
-      box-shadow: var(--shadow);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-bottom: 22px;
-    }
-
-    .form-group label {
-      display: block;
-      font-weight: 800;
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-      color: var(--accent);
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.95rem;
-      background: #fdfbf9;
-      color: var(--text);
-    }
-
-    .form-group input:focus,
-    .form-group select:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .full-width {
-      grid-column: 1 / -1;
-    }
-
-    /* زر واتساب عائم */
-    .whatsapp-float {
-      position: fixed;
-      bottom: 22px;
-      left: 22px;
-      background: #25d366;
-      color: #fff;
-      padding: 12px 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 800;
-      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.36);
-      z-index: 110;
-    }
-
-    /* فوتر JORDAN TAXI TOURS */
-    .site-footer {
-      background: #231118;
-      color: #f4ece6;
-      margin-top: 56px;
-      border-top: 10px solid var(--primary);
-    }
-
-    .film-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(18px, 1fr));
-      gap: 10px;
-      padding: 16px 4%;
-      background: #2a141d;
-    }
-
-    .film-strip span {
-      height: 16px;
-      border-radius: 2px;
-      background: #f5efe8;
-      opacity: 0.9;
-    }
-
-    .film-strip span:nth-child(3n) {
-      background: #6a3d49;
-      opacity: 1;
-    }
-
-    .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 36px 5% 24px;
-    }
-
-    .footer-brand {
-      font-size: clamp(2.1rem, 6vw, 4.4rem);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 1.05;
-      color: #f5efe8;
-      text-align: left;
-      direction: ltr;
-      margin-bottom: 34px;
-    }
-
-    .footer-cols {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 32px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(245, 239, 232, 0.2);
-    }
-
-    .footer-col h4 {
-      font-size: 0.95rem;
-      color: #d8c8be;
-      margin-bottom: 12px;
-      font-weight: 700;
-    }
-
-    .footer-col p {
-      font-size: 0.95rem;
-      color: #f5efe8;
-      margin-bottom: 10px;
-    }
-
-    .footer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .footer-links a {
-      color: #f5efe8;
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(245, 239, 232, 0.55);
-      padding-bottom: 3px;
-      width: fit-content;
-    }
-
-    .footer-links a:hover {
-      color: #e69d7e;
-      border-bottom-color: #e69d7e;
-    }
-
-    .footer-phone {
-      display: inline-block;
-      direction: ltr;
-      color: #f5efe8;
-      text-decoration: none;
-      font-weight: 700;
-      border-bottom: 1px dashed rgba(245, 239, 232, 0.55);
-      padding-bottom: 3px;
-    }
-
-    .footer-bottom {
-      margin-top: 34px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(245, 239, 232, 0.14);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.82rem;
-      color: #cfc0b7;
-      direction: ltr;
-    }
-
-    @media (max-width: 900px) {
-      .showcase-card {
-        grid-template-columns: 1fr;
-      }
-      .media-frame,
-      .media-frame video {
-        min-height: 260px;
-      }
-    }
-
-    @media (max-width: 780px) {
-      .footer-cols {
-        grid-template-columns: 1fr;
-      }
-      .footer-brand {
-        text-align: center;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .nav-links a:not(.btn) {
-        display: none;
-      }
-      .hero {
-        padding: 76px 5% 64px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14211c">
+<meta name="description" content="JORDAN TAXI TOURS - رحلات سياحية خاصة في الأردن، البترا، وادي رم، البحر الميت واستقبال المطار.">
+<title>JORDAN TAXI TOURS | رحلات الأردن الخاصة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--primary:#c18a45;--primary-dark:#8d5d29;--gold:#e7bd78;--dark:#14211c;--dark2:#263a31;--text:#202923;--muted:#707970;--border:#e8e1d6;--shadow:0 22px 60px rgba(20,33,28,.11);--radius:25px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden}
+a{color:inherit}
+header{position:sticky;top:0;z-index:100;background:rgba(20,33,28,.97);backdrop-filter:blur(14px);padding:12px 6%;display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid rgba(231,189,120,.25)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:white;font-weight:900;letter-spacing:.04em;direction:ltr}
+.logo-img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{text-decoration:none;color:#f8f4ed;font-weight:700;font-size:.92rem;transition:.25s}
+.nav-links a:hover{color:var(--gold)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:linear-gradient(135deg,#d5a35f,#98652e);color:#fff!important;text-decoration:none;border:0;border-radius:999px;padding:12px 25px;font-weight:800;cursor:pointer;box-shadow:0 10px 25px rgba(157,104,46,.23);transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 15px 32px rgba(157,104,46,.32)}
+.btn-light{background:#fff;color:var(--dark)!important;border:1px solid var(--border);box-shadow:none}
+.hero{min-height:610px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 6%;color:white;overflow:hidden;border-radius:0 0 42px 42px;background:linear-gradient(90deg,rgba(10,20,16,.78),rgba(10,20,16,.48)),url('https://images.unsplash.com/photo-1580834341580-8c17a3a630ca?auto=format&fit=crop&w=2000&q=90') center/cover}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,rgba(10,20,16,.3));pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero-badge{display:inline-block;border:1px solid rgba(231,189,120,.7);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);color:#ffe4b5;padding:7px 20px;border-radius:999px;font-weight:800;margin-bottom:22px}
+.hero h1{font-size:clamp(2.3rem,6vw,4.6rem);font-weight:900;line-height:1.25;text-shadow:0 5px 24px #0005;margin-bottom:18px}
+.hero p{max-width:720px;font-size:1.08rem;color:#f6f2ec;margin-bottom:30px}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:13px}
+.trust-strip{max-width:1160px;margin:-42px auto 0;padding:0 20px;position:relative;z-index:5}
+.trust-grid{background:white;border:1px solid var(--border);border-radius:25px;box-shadow:var(--shadow);padding:27px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.trust-item{padding-right:15px;border-right:3px solid var(--primary)}
+.trust-item strong{display:block;color:var(--dark);font-size:1rem}
+.trust-item span{color:var(--muted);font-size:.88rem}
+section{max-width:1200px;margin:auto;padding:90px 5%}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title .eyebrow{color:var(--primary-dark);font-weight:900;font-size:.85rem}
+.section-title h2{color:var(--dark);font-size:clamp(1.8rem,4vw,2.7rem);font-weight:900;margin:4px 0}
+.section-title p{color:var(--muted)}
+.switcher-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:25px}
+.program-tab{border:1px solid var(--border);background:#fff;color:var(--dark);border-radius:999px;padding:11px 22px;font-weight:800;cursor:pointer;transition:.25s}
+.program-tab.active,.program-tab:hover{background:var(--dark);border-color:var(--dark);color:#fff;transform:translateY(-2px)}
+.showcase-card{display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border:1px solid var(--border);border-radius:30px;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.media-frame{position:relative;min-height:420px;background:#101713;overflow:hidden}
+.media-frame video{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+.media-badge{position:absolute;top:17px;right:17px;background:rgba(20,33,28,.88);color:#ffe4b5;border:1px solid #e7bd7880;border-radius:999px;padding:6px 15px;font-size:.82rem;font-weight:800;z-index:2}
+.mute-btn{position:absolute;bottom:17px;left:17px;background:#14211cdd;color:white;border:1px solid #ffffff55;border-radius:999px;padding:8px 15px;cursor:pointer;font-weight:700;z-index:2}
+.showcase-body{padding:38px;display:flex;flex-direction:column;justify-content:space-between;gap:25px}
+.duration-pill{display:inline-block;background:#f7efe3;color:var(--primary-dark);border:1px solid #ead8bc;border-radius:999px;padding:5px 15px;font-weight:800;font-size:.85rem;margin-bottom:12px}
+.showcase-body h3{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--dark);font-weight:900;margin-bottom:10px}
+.showcase-body p{color:var(--muted)}
+.highlights{list-style:none;display:grid;gap:9px;margin-top:18px}
+.highlights li{font-weight:700;color:var(--dark2)}
+.highlights li:before{content:"✓";color:var(--primary);font-weight:900;margin-left:9px}
+.showcase-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:20px}
+.nav-arrows{display:flex;gap:8px}
+.nav-arrows button{padding:10px 17px}
+.timeline{max-width:850px;margin:auto;padding-right:30px;border-right:3px dashed var(--primary)}
+.step{position:relative;background:white;border:1px solid var(--border);border-radius:20px;padding:24px 28px;margin-bottom:20px;box-shadow:0 10px 30px #14211c0a;opacity:0;transform:translateY(18px);transition:.55s}
+.step.visible{opacity:1;transform:translateY(0)}
+.step:before{content:"";position:absolute;right:-39px;top:28px;width:16px;height:16px;background:var(--primary);border:3px solid var(--bg);border-radius:50%}
+.step h3{color:var(--primary-dark);margin-bottom:5px}
+.step p{color:var(--muted)}
+.booking-box{max-width:800px;margin:auto;background:#fff;border:1px solid var(--border);border-radius:30px;padding:40px;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:23px}
+.form-group label{display:block;font-weight:800;color:var(--dark);margin-bottom:7px}
+.form-group input,.form-group select{width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--border);border-radius:13px;background:#fcfbf8;color:var(--text);font-size:.95rem}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px #c18a4520}
+.full-width{grid-column:1/-1}
+.whatsapp-float{position:fixed;bottom:22px;left:22px;z-index:90;background:#20c96a;color:white;text-decoration:none;border-radius:999px;padding:14px 23px;font-weight:900;box-shadow:0 10px 28px #20c96a55;transition:.25s}
+.whatsapp-float:hover{transform:translateY(-4px) scale(1.03)}
+.site-footer{margin-top:40px;background:var(--dark);color:#f7f2e9;border-top:8px solid var(--primary)}
+.film-strip{display:grid;grid-template-columns:repeat(24,1fr);gap:8px;padding:15px 4%;background:#1b2b24}
+.film-strip span{height:13px;border-radius:2px;background:#f5efe8;opacity:.75}
+.film-strip span:nth-child(3n){background:#9d7547}
+.footer-inner{max-width:1180px;margin:auto;padding:40px 5% 25px}
+.footer-brand{font-size:clamp(2rem,6vw,4.2rem);font-weight:900;letter-spacing:.04em;direction:ltr;text-align:left;line-height:1.1;margin-bottom:30px;color:#f8f3e9}
+.footer-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;border-top:1px solid #ffffff2b;padding-top:25px}
+.footer-col h4{color:var(--gold);margin-bottom:12px}
+.footer-col p{color:#eee8df;margin-bottom:10px}
+.footer-links{list-style:none;display:grid;gap:9px}
+.footer-links a,.footer-phone{color:#f5efe8;text-decoration:none;border-bottom:1px dashed #ffffff66;padding-bottom:3px;width:fit-content}
+.footer-links a:hover,.footer-phone:hover{color:var(--gold)}
+.footer-phone{display:inline-block;direction:ltr;font-weight:800}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #ffffff24;margin-top:30px;padding-top:17px;color:#cfc8bd;font-size:.82rem}
+@media(max-width:900px){.showcase-card{grid-template-columns:1fr}.media-frame,.media-frame video{min-height:300px}.showcase-body{padding:28px}}
+@media(max-width:700px){header{padding:10px 4%}.logo{font-size:.86rem}.logo-img{width:40px;height:40px}.nav-links{gap:10px}.nav-links a:not(.btn){display:none}.nav-links .btn{padding:9px 15px;font-size:.85rem}.hero{min-height:540px;padding:80px 6%}.trust-grid{grid-template-columns:1fr;padding:22px}.trust-item{padding-right:12px}section{padding:65px 5%}.form-grid{grid-template-columns:1fr}.booking-box{padding:25px 18px}.footer-cols{grid-template-columns:1fr}.footer-brand{text-align:center}.film-strip{grid-template-columns:repeat(12,1fr)}.showcase-controls{align-items:stretch}.showcase-controls>a{width:100%}.whatsapp-float{bottom:14px;left:12px;padding:11px 17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
+<header>
+  <a href="#" class="logo">
+    <img src="logo.jpg" alt="Jordan Taxi Tours" class="logo-img" onerror="this.style.display='none'">
+    <span>JORDAN TAXI TOURS</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#programs">البرامج</a>
+    <a href="#route">خط السير</a>
+    <a href="#booking" class="btn">احجز الآن</a>
+  </nav>
+</header>
 
-  <!-- الهيدر -->
-  <header>
-    <a href="#" class="logo">
-      <img src="logo.jpg" alt="Jordan Taxi Tours" class="logo-img" onerror="this.style.display='none'">
-      <span>JORDAN TAXI TOURS</span>
-    </a>
-    <nav class="nav-links">
-      <a href="#programs">البرامج</a>
-      <a href="#route">خط السير</a>
-      <a href="#booking" class="btn">احجز الآن</a>
-    </nav>
-  </header>
+<main>
+<section class="hero">
+  <div class="hero-badge">سيارات خاصة · مواعيد دقيقة · خدمة على مدار الساعة</div>
+  <h1>اكتشف الأردن<br>رحلتك تبدأ من هنا</h1>
+  <p>من سحر البترا إلى رمال وادي رم ومياه البحر الميت، استمتع برحلات خاصة ومريحة مع خدمة توصيل واستقبال من عمّان والمطار.</p>
+  <div class="hero-actions">
+    <a href="#programs" class="btn">استعرض البرامج</a>
+    <a href="#booking" class="btn btn-light">احجز رحلة خاصة</a>
+  </div>
+</section>
 
-  <!-- الهيرو -->
-  <section class="hero">
-    <div class="hero-badge">سيارات خاصة · مواعيد دقيقة · خدمة على مدار الساعة</div>
-    <h1>رحلتك في الأردن..<br>من البحر الميت للبترا ووادي رم</h1>
-    <p>توصيل مريح من عمّان والمطار إلى كافة الوجهات السياحية بجداول مرنة وتأكيد فوري عبر واتساب.</p>
-    <div class="hero-actions">
-      <a href="#programs" class="btn">استعرض البرامج</a>
-      <a href="#booking" class="btn btn-ghost">احجز رحلة خاصة</a>
+<div class="trust-strip">
+  <div class="trust-grid">
+    <div class="trust-item"><strong>استقبال مطار دقيق</strong><span>متابعة مواعيد الرحلات والانتظار عند الوصول</span></div>
+    <div class="trust-item"><strong>راحة وخصوصية</strong><span>سيارة خاصة مكيفة مخصصة لك ولمرافقيك</span></div>
+    <div class="trust-item"><strong>توقفات مرنة</strong><span>توقف للتصوير والقهوة حسب رغبتك</span></div>
+  </div>
+</div>
+
+<section id="programs">
+  <div class="section-title">
+    <span class="eyebrow">اكتشف أجمل الوجهات</span>
+    <h2>برامجنا السياحية</h2>
+    <p>اختر وجهتك وشاهد تفاصيل الرحلة والفيديو الخاص بها</p>
+  </div>
+  <div class="switcher-bar" id="programTabs" role="tablist" aria-label="تبديل البرامج السياحية"></div>
+  <div class="showcase-card" id="showcaseCard">
+    <div class="media-frame">
+      <span class="media-badge" id="mediaBadge">البترا</span>
+      <video id="programVideo" autoplay muted loop playsinline preload="metadata"></video>
+      <button type="button" class="mute-btn" id="muteToggle">تشغيل الصوت</button>
     </div>
-  </section>
-
-  <!-- شريط المزايا -->
-  <div class="trust-strip">
-    <div class="trust-grid">
-      <div class="trust-item">
-        <strong>استقبال مطار دقيق</strong>
-        <span>متابعة مواعيد الرحلات والانتظار عند الوصول</span>
+    <div class="showcase-body">
+      <div>
+        <span class="duration-pill" id="programDuration">10 - 12 ساعة</span>
+        <h3 id="programTitle">رحلة البترا ليوم كامل</h3>
+        <p id="programDesc"></p>
+        <ul class="highlights" id="programHighlights"></ul>
       </div>
-      <div class="trust-item">
-        <strong>راحة وخصوصية</strong>
-        <span>سيارة خاصة مكيفة مخصصة لك ولمرافقيك</span>
-      </div>
-      <div class="trust-item">
-        <strong>توقفات مرنة</strong>
-        <span>توقف للتصوير والقهوة حسب رغبتك</span>
+      <div class="showcase-controls">
+        <div class="nav-arrows">
+          <button type="button" class="btn btn-light" id="prevProgram">السابق</button>
+          <button type="button" class="btn btn-light" id="nextProgram">التالي</button>
+        </div>
+        <a href="#booking" class="btn" id="bookCurrentBtn">احجز هذا البرنامج</a>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- عارض البرامج التفاعلي (برنامج واحد + فيديو البترا فقط) -->
-  <section id="programs">
-    <div class="section-title">
-      <h2>البرامج السياحية</h2>
-      <p>بدّل بين البرامج بضغطة واحدة وشاهد التفاصيل واحجز مباشرة</p>
-    </div>
+<section id="route">
+  <div class="section-title">
+    <span class="eyebrow">رحلتك معنا</span>
+    <h2>خط سير الرحلة</h2>
+    <p>خدمة منظمة ومرنة من لحظة الاستلام حتى الوصول إلى وجهتك</p>
+  </div>
+  <div class="timeline">
+    <div class="step"><h3>1. الاستلام من موقعك</h3><p>استلام مباشر من فندقك أو المطار في الوقت المحدد، والانطلاق بسيارة خاصة ومريحة.</p></div>
+    <div class="step"><h3>2. اكتشاف الوجهة</h3><p>زيارة الأماكن السياحية والاستمتاع بالوقت المخصص للتجول والتصوير حسب برنامجك.</p></div>
+    <div class="step"><h3>3. العودة بأمان وراحة</h3><p>العودة إلى الفندق أو الوجهة التي تختارها مع إمكانية تنسيق التوقفات خلال الطريق.</p></div>
+  </div>
+</section>
 
-    <div class="switcher-bar" id="programTabs" role="tablist" aria-label="تبديل البرامج السياحية"></div>
-
-    <div class="showcase-card" id="showcaseCard">
-      <div class="media-frame">
-        <span class="media-badge" id="mediaBadge">البترا · فيديو مباشر</span>
-        <video id="programVideo" src="petra.mp4" poster="petra.jpg" autoplay muted loop playsinline preload="metadata"></video>
-        <button type="button" class="mute-btn" id="muteToggle">تشغيل الصوت</button>
+<section id="booking">
+  <div class="section-title">
+    <span class="eyebrow">خطوتك القادمة</span>
+    <h2>احجز رحلتك الآن</h2>
+    <p>أدخل تفاصيل رحلتك وسيتم تجهيز رسالة واتساب لإرسال طلب الحجز</p>
+  </div>
+  <div class="booking-box">
+    <form id="bookingForm">
+      <div class="form-grid">
+        <div class="form-group"><label for="program">البرنامج المطلوب</label><select id="program" required></select></div>
+        <div class="form-group"><label for="date">تاريخ الرحلة</label><input type="date" id="date" required></div>
+        <div class="form-group"><label for="passengers">عدد الركاب</label><input type="number" id="passengers" min="1" max="20" value="2" required></div>
+        <div class="form-group"><label for="pickup">مكان الاستلام / اسم الفندق</label><input type="text" id="pickup" placeholder="مثال: عمّان - الدوار السابع أو المطار" required></div>
+        <div class="form-group full-width"><label for="notes">ملاحظات إضافية (اختياري)</label><input type="text" id="notes" placeholder="وقت الانطلاق المفضل أو وجود حقائب كثيرة"></div>
       </div>
+      <button type="submit" class="btn" style="width:100%;font-size:1.05rem">إرسال الطلب عبر واتساب</button>
+    </form>
+  </div>
+</section>
+</main>
 
-      <div class="showcase-body">
-        <div>
-          <span class="duration-pill" id="programDuration">10 - 12 ساعة</span>
-          <h3 id="programTitle">رحلة البترا ليوم كامل</h3>
-          <p id="programDesc">ذهاب وعودة بسيارة خاصة مع استراحات قهوة وتصوير على الطريق الصحراوي أو الملوكي.</p>
-          <ul class="highlights" id="programHighlights"></ul>
-        </div>
+<a href="https://wa.me/962787065083" target="_blank" rel="noopener" class="whatsapp-float">تواصل واتساب</a>
 
-        <div class="showcase-controls">
-          <div class="nav-arrows">
-            <button type="button" class="btn btn-ghost" id="prevProgram">السابق</button>
-            <button type="button" class="btn btn-ghost" id="nextProgram">التالي</button>
-          </div>
-          <a href="#booking" class="btn" id="bookCurrentBtn">احجز هذا البرنامج</a>
-        </div>
+<footer class="site-footer">
+  <div class="film-strip" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="footer-inner">
+    <div class="footer-brand">JORDAN TAXI TOURS</div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>جوردن تاكسي تورز</h4>
+        <p>جولات سياحية وتوصيل مطار بسيارة خاصة، من عمّان لكل الأردن.</p>
+        <a class="footer-phone" href="tel:+962787065083">0787 065 083</a>
       </div>
-    </div>
-  </section>
-
-  <!-- خط السير -->
-  <section id="route">
-    <div class="section-title">
-      <h2>خط سير «طريق الأردن»</h2>
-      <p>معك بكل محطة في رحلتك خطوة بخطوة</p>
-    </div>
-    <div class="timeline">
-      <div class="step">
-        <h3>1. الاستلام والتوجّه إلى البحر الميت</h3>
-        <p>استلام مباشر من فندقك أو المطار في الوقت المحدد، وانطلاق مريح نحو أخفض نقطة على سطح الأرض.</p>
+      <div class="footer-col">
+        <h4>البرامج</h4>
+        <ul class="footer-links">
+          <li><a href="#programs" onclick="selectProgramById('airport',true)">استقبال المطار</a></li>
+          <li><a href="#programs" onclick="selectProgramById('dead-sea',true)">البحر الميت</a></li>
+          <li><a href="#programs" onclick="selectProgramById('petra',true)">البترا</a></li>
+          <li><a href="#programs" onclick="selectProgramById('petra-wadi-rum',true)">البترا ووادي رم</a></li>
+        </ul>
       </div>
-      <div class="step">
-        <h3>2. المدينة الوردية (البترا)</h3>
-        <p>توصيل سلس إلى بوابة البترا مع وقت مفتوح للاستمتاع بالسيق والخزنة والتصوير على راحتك.</p>
-      </div>
-      <div class="step">
-        <h3>3. صحراء وادي رم</h3>
-        <p>ختام الرحلة بين الجبال الرملية ومشاهدة الغروب في وادي رم مع عودة آمنة لوجهتك.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- نموذج الحجز لواتساب -->
-  <section id="booking">
-    <div class="section-title">
-      <h2>احجز رحلتك الآن</h2>
-      <p>املأ البيانات وسيتم فتح رسالة واتساب جاهزة ومرتبة مباشرة</p>
-    </div>
-
-    <div class="booking-box">
-      <form id="bookingForm">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="program">البرنامج المطلوب</label>
-            <select id="program" required></select>
-          </div>
-
-          <div class="form-group">
-            <label for="date">تاريخ الرحلة</label>
-            <input type="date" id="date" required />
-          </div>
-
-          <div class="form-group">
-            <label for="passengers">عدد الركاب</label>
-            <input type="number" id="passengers" min="1" max="20" value="2" required />
-          </div>
-
-          <div class="form-group">
-            <label for="pickup">مكان الاستلام / اسم الفندق</label>
-            <input type="text" id="pickup" placeholder="مثال: عمّان - الدوار السابع أو المطار" required />
-          </div>
-
-          <div class="form-group full-width">
-            <label for="notes">ملاحظات إضافية (اختياري)</label>
-            <input type="text" id="notes" placeholder="مثال: وقت الانطلاق المفضل أو وجود حقائب كثيرة" />
-          </div>
-        </div>
-
-        <button type="submit" class="btn" style="width: 100%; font-size: 1.05rem;">إرسال الطلب عبر واتساب</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- زر واتساب عائم -->
-  <a href="https://wa.me/962787065083" target="_blank" rel="noopener" class="whatsapp-float">تواصل واتساب</a>
-
-  <!-- فوتر JORDAN TAXI TOURS -->
-  <footer class="site-footer">
-    <div class="film-strip" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-
-    <div class="footer-inner">
-      <div class="footer-brand">JORDAN TAXI TOURS</div>
-
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h4>جوردن تاكسي تورز</h4>
-          <p>جولات سياحية وتوصيل مطار بسيارة خاصة، من عمّان لكل الأردن.</p>
-          <a class="footer-phone" href="tel:+962787065083">0787 065 083</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>البرامج</h4>
-          <ul class="footer-links">
-            <li><a href="#programs" onclick="selectProgramById('airport', true)">استقبال المطار</a></li>
-            <li><a href="#programs" onclick="selectProgramById('dead-sea', true)">البحر الميت</a></li>
-            <li><a href="#programs" onclick="selectProgramById('petra', true)">البترا</a></li>
-            <li><a href="#programs" onclick="selectProgramById('petra-wadi-rum', true)">البترا ووادي رم</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>تواصل</h4>
-          <ul class="footer-links">
-            <li><a id="footer-whatsapp" href="https://wa.me/962787065083" target="_blank" rel="noopener">واتساب</a></li>
-            <li><a href="https://facebook.com" target="_blank" rel="noopener">فيسبوك</a></li>
-            <li><a href="https://instagram.com" target="_blank" rel="noopener">انستغرام</a></li>
-            <li><a href="https://maps.google.com/?q=Amman,Jordan" target="_blank" rel="noopener">على الخريطة</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>Jordan Taxi Tours 2026 © · عمّان · Design: 8B</span>
-        <span>نموذج من تصميم Sidequests Studio · 0799487317 · 0797769090</span>
+      <div class="footer-col">
+        <h4>تواصل</h4>
+        <ul class="footer-links">
+          <li><a id="footer-whatsapp" href="https://wa.me/962787065083" target="_blank" rel="noopener">واتساب</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener">فيسبوك</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">انستغرام</a></li>
+          <li><a href="https://maps.google.com/?q=Amman,Jordan" target="_blank" rel="noopener">على الخريطة</a></li>
+        </ul>
       </div>
     </div>
-  </footer>
+    <div class="footer-bottom">
+      <span>Jordan Taxi Tours 2026 © · عمّان · Design: 8B</span>
+      <span>نموذج من تصميم Sidequests Studio · 0799487317 · 0797769090</span>
+    </div>
+  </div>
+</footer>
 
-  <script>
-    // رقم الواتساب (بدون + أو أصفار بالبداية)
-    const WHATSAPP_NUMBER = "962787065083";
+<script>
+const WHATSAPP_NUMBER = "962787065083";
+const REPO_RAW = "https://raw.githubusercontent.com/Yazan-Arekat/jordan-trips/main/";
 
-    // فيديو البترا ظاهر دائماً في العارض
-    const PETRA_VIDEO = "petra.mp4";
-    const PETRA_POSTER = "petra.jpg";
+const PROGRAMS = [
+  {
+    id:"petra", tab:"البترا", title:"رحلة البترا ليوم كامل", duration:"10 - 12 ساعة",
+    video:REPO_RAW+"petra.mp4",
+    desc:"اكتشف المدينة الوردية واستمتع بزيارة واحدة من أشهر الوجهات السياحية في العالم، مع رحلة خاصة ومريحة من عمّان.",
+    highlights:["انطلاق مرن من عمّان أو الفندق","وقت حر داخل المدينة الوردية","توقفات تصوير في أبرز النقاط"]
+  },
+  {
+    id:"petra-wadi-rum", tab:"البترا + وادي رم", title:"رحلة البترا ووادي رم", duration:"يوم كامل / مبيت حسب الطلب",
+    video:REPO_RAW+"WadiRum.mp4",
+    desc:"اجمع بين سحر التاريخ في البترا وروعة الطبيعة الصحراوية في وادي رم ضمن برنامج سياحي مميز.",
+    highlights:["تنسيق سلس بين البترا ووادي رم","إمكانية ترتيب جولة جيب أو مخيم","مناسب للعائلات والمجموعات الصغيرة"]
+  },
+  {
+    id:"dead-sea", tab:"البحر الميت", title:"جولة البحر الميت", duration:"5 - 7 ساعات",
+    video:REPO_RAW+"dead%20sea.mp4",
+    desc:"استمتع بتجربة البحر الميت ومياهه الفريدة وإطلالاته الساحرة، مع وقت للاسترخاء والتصوير.",
+    highlights:["توصيل مباشر إلى المنتجعات والشواطئ","مواعيد عودة مرنة حسب رغبتك","سيارة مكيفة ومريحة بالكامل"]
+  },
+  {
+    id:"airport", tab:"استقبال المطار", title:"استقبال وتوصيل المطار", duration:"حسب الوجهة",
+    video:REPO_RAW+"petra.mp4",
+    desc:"استقبال مباشر في مطار الملكة علياء الدولي وتوصيل آمن إلى عمّان أو أي محافظة في الأردن.",
+    highlights:["متابعة مواعيد الهبوط والتأخير","مساعدة في الحقائب والتنقل","متاح 24/7 ذهاباً وإياباً"]
+  }
+];
 
-    const PROGRAMS = [
-      {
-        id: "petra",
-        tab: "البترا",
-        title: "رحلة البترا ليوم كامل",
-        duration: "10 - 12 ساعة",
-        desc: "ذهاب وعودة بسيارة خاصة مع استراحات قهوة وتصوير على الطريق الصحراوي أو الملوكي.",
-        highlights: [
-          "انطلاق مرن من عمّان أو الفندق",
-          "وقت حر داخل المدينة الوردية",
-          "توقفات تصوير في أبرز النقاط"
-        ]
-      },
-      {
-        id: "petra-wadi-rum",
-        tab: "البترا + وادي رم",
-        title: "البترا + وادي رم",
-        duration: "يوم كامل / مبيت حسب الطلب",
-        desc: "الجمع بين سحر التاريخ في البترا وهدوء الصحراء في وادي رم ضمن جدول مرتب ومريح.",
-        highlights: [
-          "تنسيق سلس بين البترا ووادي رم",
-          "إمكانية ترتيب جولة جيب أو مخيم",
-          "مناسب للعائلات والمجموعات الصغيرة"
-        ]
-      },
-      {
-        id: "dead-sea",
-        tab: "البحر الميت",
-        title: "جولة البحر الميت",
-        duration: "5 - 7 ساعات",
-        desc: "انطلاق صباحي مرن، توصيل لأفضل المنتجعات أو الشواطئ، والعودة في الوقت الذي يناسبك.",
-        highlights: [
-          "توصيل مباشر إلى المنتجعات والشواطئ",
-          "مواعيد عودة مرنة حسب رغبتك",
-          "سيارة مكيفة ومريحة بالكامل"
-        ]
-      },
-      {
-        id: "airport",
-        tab: "استقبال المطار",
-        title: "استقبال وتوصيل المطار",
-        duration: "حسب الوجهة",
-        desc: "استقبال مباشر في مطار الملكة علياء الدولي وتوصيل آمن إلى عمّان أو أي محافظة.",
-        highlights: [
-          "متابعة مواعيد الهبوط والتأخير",
-          "مساعدة في الحقائب والتنقل",
-          "متاح 24/7 ذهاباً وإياباً"
-        ]
-      }
-    ];
+let activeIndex=0;
+const tabsContainer=document.getElementById("programTabs");
+const selectEl=document.getElementById("program");
+const videoEl=document.getElementById("programVideo");
+const muteBtn=document.getElementById("muteToggle");
 
-    let activeIndex = 0;
+document.querySelector(".whatsapp-float").href=`https://wa.me/${WHATSAPP_NUMBER}`;
+document.getElementById("footer-whatsapp").href=`https://wa.me/${WHATSAPP_NUMBER}`;
 
-    // تحديث روابط الواتساب تلقائياً
-    document.querySelector('.whatsapp-float').href = `https://wa.me/${WHATSAPP_NUMBER}`;
-    document.getElementById('footer-whatsapp').href = `https://wa.me/${WHATSAPP_NUMBER}`;
+function renderTabsAndSelect(){
+  tabsContainer.innerHTML="";
+  selectEl.innerHTML="";
+  PROGRAMS.forEach((prog,index)=>{
+    const tab=document.createElement("button");
+    tab.type="button";
+    tab.className="program-tab"+(index===activeIndex?" active":"");
+    tab.textContent=prog.tab;
+    tab.setAttribute("role","tab");
+    tab.addEventListener("click",()=>setActiveProgram(index,true));
+    tabsContainer.appendChild(tab);
+    const option=document.createElement("option");
+    option.value=prog.id;
+    option.textContent=prog.title;
+    selectEl.appendChild(option);
+  });
+}
 
-    const tabsContainer = document.getElementById('programTabs');
-    const selectEl = document.getElementById('program');
-    const videoEl = document.getElementById('programVideo');
-    const muteBtn = document.getElementById('muteToggle');
+function setActiveProgram(index,syncForm=true){
+  activeIndex=(index+PROGRAMS.length)%PROGRAMS.length;
+  const prog=PROGRAMS[activeIndex];
+  document.querySelectorAll(".program-tab").forEach((tab,i)=>tab.classList.toggle("active",i===activeIndex));
+  document.getElementById("programDuration").textContent=prog.duration;
+  document.getElementById("programTitle").textContent=prog.title;
+  document.getElementById("programDesc").textContent=prog.desc;
+  document.getElementById("mediaBadge").textContent=prog.tab;
+  document.getElementById("programHighlights").innerHTML=prog.highlights.map(item=>`<li>${item}</li>`).join("");
+  if(videoEl.getAttribute("src")!==prog.video){
+    videoEl.pause();
+    videoEl.src=prog.video;
+    videoEl.load();
+    videoEl.play().catch(()=>{});
+  }
+  if(syncForm)selectEl.value=prog.id;
+  document.getElementById("bookCurrentBtn").onclick=()=>{selectEl.value=prog.id;};
+  muteBtn.textContent=videoEl.muted?"تشغيل الصوت":"كتم الصوت";
+}
 
-    function renderTabsAndSelect() {
-      tabsContainer.innerHTML = '';
-      selectEl.innerHTML = '';
+function selectProgramById(id,scrollToShowcase=false){
+  const index=PROGRAMS.findIndex(program=>program.id===id);
+  if(index!==-1){
+    setActiveProgram(index,true);
+    if(scrollToShowcase)document.getElementById("programs").scrollIntoView({behavior:"smooth"});
+  }
+}
 
-      PROGRAMS.forEach((prog, idx) => {
-        const tab = document.createElement('button');
-        tab.type = 'button';
-        tab.className = 'program-tab' + (idx === activeIndex ? ' active' : '');
-        tab.textContent = prog.tab;
-        tab.addEventListener('click', () => setActiveProgram(idx, true));
-        tabsContainer.appendChild(tab);
+document.getElementById("prevProgram").addEventListener("click",()=>setActiveProgram(activeIndex-1,true));
+document.getElementById("nextProgram").addEventListener("click",()=>setActiveProgram(activeIndex+1,true));
+selectEl.addEventListener("change",()=>{
+  const index=PROGRAMS.findIndex(program=>program.id===selectEl.value);
+  if(index!==-1)setActiveProgram(index,false);
+});
+muteBtn.addEventListener("click",()=>{
+  videoEl.muted=!videoEl.muted;
+  muteBtn.textContent=videoEl.muted?"تشغيل الصوت":"كتم الصوت";
+});
 
-        const opt = document.createElement('option');
-        opt.value = prog.id;
-        opt.textContent = prog.title;
-        selectEl.appendChild(opt);
-      });
-    }
+renderTabsAndSelect();
+setActiveProgram(0,true);
 
-    function setActiveProgram(index, syncForm = true) {
-      activeIndex = (index + PROGRAMS.length) % PROGRAMS.length;
-      const prog = PROGRAMS[activeIndex];
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add("visible");});
+},{threshold:.18});
+document.querySelectorAll(".step").forEach(step=>observer.observe(step));
 
-      document.querySelectorAll('.program-tab').forEach((t, i) => {
-        t.classList.toggle('active', i === activeIndex);
-      });
-
-      document.getElementById('programDuration').textContent = prog.duration;
-      document.getElementById('programTitle').textContent = prog.title;
-      document.getElementById('programDesc').textContent = prog.desc;
-      document.getElementById('mediaBadge').textContent = `${prog.tab} · فيديو البترا`;
-
-      const ul = document.getElementById('programHighlights');
-      ul.innerHTML = prog.highlights.map(item => `<li>${item}</li>`).join('');
-
-      if (videoEl.getAttribute('src') !== PETRA_VIDEO) {
-        videoEl.poster = PETRA_POSTER;
-        videoEl.src = PETRA_VIDEO;
-        videoEl.play().catch(() => {});
-      }
-
-      if (syncForm) {
-        selectEl.value = prog.id;
-      }
-
-      document.getElementById('bookCurrentBtn').onclick = () => {
-        selectEl.value = prog.id;
-      };
-    }
-
-    function selectProgramById(id, scrollToShowcase = false) {
-      const idx = PROGRAMS.findIndex(p => p.id === id);
-      if (idx !== -1) {
-        setActiveProgram(idx, true);
-        if (scrollToShowcase) {
-          document.getElementById('programs').scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    }
-
-    document.getElementById('prevProgram').addEventListener('click', () => setActiveProgram(activeIndex - 1, true));
-    document.getElementById('nextProgram').addEventListener('click', () => setActiveProgram(activeIndex + 1, true));
-
-    selectEl.addEventListener('change', () => {
-      const idx = PROGRAMS.findIndex(p => p.id === selectEl.value);
-      if (idx !== -1) setActiveProgram(idx, false);
-    });
-
-    muteBtn.addEventListener('click', () => {
-      videoEl.muted = !videoEl.muted;
-      muteBtn.textContent = videoEl.muted ? 'تشغيل الصوت' : 'كتم الصوت';
-    });
-
-    renderTabsAndSelect();
-    setActiveProgram(0, true);
-
-    // أنيميشن ظهور خط السير عند التمرير
-    const steps = document.querySelectorAll('.step');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.2 });
-    steps.forEach(step => observer.observe(step));
-
-    // حركة 3D تفاعلية للعارض مع الماوس واللمس
-    const showcaseCard = document.getElementById('showcaseCard');
-    function updateTilt(clientX, clientY) {
-      const rect = showcaseCard.getBoundingClientRect();
-      const x = (clientX - rect.left) / rect.width - 0.5;
-      const y = (clientY - rect.top) / rect.height - 0.5;
-      const rotateY = x * 7;
-      const rotateX = -y * 7;
-
-      showcaseCard.classList.add('is-tilting');
-      showcaseCard.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-      videoEl.style.transform = `scale(1.03) translate3d(${(-x * 8).toFixed(1)}px, ${(-y * 8).toFixed(1)}px, 0)`;
-    }
-
-    function resetTilt() {
-      showcaseCard.classList.remove('is-tilting');
-      showcaseCard.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
-      videoEl.style.transform = 'scale(1) translate3d(0, 0, 0)';
-    }
-
-    showcaseCard.addEventListener('mousemove', (e) => updateTilt(e.clientX, e.clientY));
-    showcaseCard.addEventListener('mouseleave', resetTilt);
-    showcaseCard.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) updateTilt(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-    showcaseCard.addEventListener('touchend', resetTilt);
-
-    // إرسال النموذج إلى واتساب
-    document.getElementById('bookingForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const prog = PROGRAMS.find(p => p.id === selectEl.value) || PROGRAMS[0];
-      const date = document.getElementById('date').value;
-      const passengers = document.getElementById('passengers').value;
-      const pickup = document.getElementById('pickup').value;
-      const notes = document.getElementById('notes').value;
-
-      let message = `مرحباً، أرغب في حجز رحلة:\n`;
-      message += `• البرنامج: ${prog.title}\n`;
-      message += `• التاريخ: ${date}\n`;
-      message += `• عدد الركاب: ${passengers}\n`;
-      message += `• مكان الاستلام: ${pickup}\n`;
-      if (notes.trim() !== '') {
-        message += `• ملاحظات: ${notes}\n`;
-      }
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
-    });
-  </script>
+document.getElementById("bookingForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  const program=PROGRAMS.find(item=>item.id===selectEl.value)||PROGRAMS[0];
+  const date=document.getElementById("date").value;
+  const passengers=document.getElementById("passengers").value;
+  const pickup=document.getElementById("pickup").value;
+  const notes=document.getElementById("notes").value;
+  let message="مرحباً، أرغب في حجز رحلة:\n";
+  message+=`• البرنامج: ${program.title}\n`;
+  message+=`• التاريخ: ${date}\n`;
+  message+=`• عدد الركاب: ${passengers}\n`;
+  message+=`• مكان الاستلام: ${pickup}\n`;
+  if(notes.trim()!=="")message+=`• ملاحظات: ${notes}\n`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank","noopener");
+});
+</script>
 </body>
 </html>
