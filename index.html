@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>جوردن تاكسي تورز | رحلات الأردن وبرامج خاصة</title>
+  <title>JORDAN TAXI TOURS | رحلات الأردن الخاصة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #faf5ef;
+      --bg: #f8f2ec;
       --surface: #ffffff;
       --primary: #b85d3b;
       --primary-dark: #8f4226;
+      --gold: #e09f3e;
       --accent: #231118;
       --accent-soft: #2c3e35;
-      --text: #251f1d;
-      --muted: #675a52;
-      --border: #e8ddd3;
-      --radius: 20px;
-      --shadow: 0 14px 36px rgba(35, 17, 24, 0.08);
+      --text: #241d1b;
+      --muted: #685a52;
+      --border: #e6d8cc;
+      --radius: 22px;
+      --shadow: 0 18px 44px rgba(35, 17, 24, 0.09);
     }
 
     * {
@@ -34,21 +35,24 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(184, 93, 59, 0.08), transparent 36%),
+        radial-gradient(circle at 10% 45%, rgba(44, 62, 53, 0.06), transparent 40%),
+        var(--bg);
       color: var(--text);
       line-height: 1.75;
       overflow-x: hidden;
     }
 
-    /* الهيدر */
+    /* الهيدر الداكن مع الشعار الدائري */
     header {
       position: sticky;
       top: 0;
       z-index: 120;
-      background: rgba(250, 245, 239, 0.92);
+      background: rgba(35, 17, 24, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 5%;
+      border-bottom: 1px solid rgba(224, 159, 62, 0.22);
+      padding: 12px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -56,17 +60,26 @@
     }
 
     .logo {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--accent);
-      text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      text-decoration: none;
+      color: #f5efe8;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      direction: ltr;
     }
 
-    .logo span {
-      color: var(--primary);
+    .logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #3a1d28;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(224, 159, 62, 0.14);
     }
 
     .nav-links {
@@ -77,14 +90,14 @@
 
     .nav-links a {
       text-decoration: none;
-      color: var(--text);
+      color: #f5efe8;
       font-weight: 700;
       font-size: 0.95rem;
-      transition: color 0.2s;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
-      color: var(--primary);
+      color: #e69d7e;
     }
 
     .btn {
@@ -92,7 +105,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff !important;
       padding: 11px 24px;
       border-radius: 999px;
@@ -100,44 +113,46 @@
       font-weight: 800;
       border: none;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 8px 20px rgba(184, 93, 59, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 10px 24px rgba(184, 93, 59, 0.28);
     }
 
     .btn:hover {
-      background: var(--primary-dark);
       transform: translateY(-2px);
+      filter: brightness(1.04);
     }
 
     .btn-ghost {
-      background: #f5ece4;
+      background: #f4e8de;
       color: var(--accent) !important;
       box-shadow: none;
       border: 1px solid var(--border);
     }
 
     .btn-ghost:hover {
-      background: #eadcd0;
+      background: #e9d8ca;
+      filter: none;
     }
 
     /* الهيرو */
     .hero {
-      padding: 92px 5% 74px;
+      padding: 96px 5% 84px;
       text-align: center;
       background:
-        radial-gradient(circle at top, rgba(184, 93, 59, 0.35), transparent 60%),
-        linear-gradient(135deg, rgba(35, 17, 24, 0.88), rgba(44, 62, 53, 0.82)),
+        radial-gradient(circle at 50% 15%, rgba(224, 159, 62, 0.22), transparent 55%),
+        linear-gradient(155deg, rgba(35, 17, 24, 0.9), rgba(44, 62, 53, 0.84)),
         url('https://images.unsplash.com/photo-1580834341580-8c17a3a630ca?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
       color: #fff;
-      border-bottom-left-radius: 38px;
-      border-bottom-right-radius: 38px;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
     }
 
     .hero-badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 16px;
+      background: rgba(245, 239, 232, 0.12);
+      border: 1px solid rgba(224, 159, 62, 0.45);
+      color: #f8e5cc;
+      padding: 6px 18px;
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 700;
@@ -145,15 +160,15 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      font-size: clamp(2.15rem, 5.2vw, 3.6rem);
       font-weight: 900;
-      line-height: 1.25;
+      line-height: 1.24;
       margin-bottom: 16px;
     }
 
     .hero p {
       max-width: 680px;
-      margin: 0 auto 30px;
+      margin: 0 auto 32px;
       font-size: 1.1rem;
       color: rgba(255, 255, 255, 0.92);
     }
@@ -168,7 +183,7 @@
     /* شريط المزايا */
     .trust-strip {
       max-width: 1120px;
-      margin: -34px auto 0;
+      margin: -36px auto 0;
       padding: 0 5%;
       position: relative;
       z-index: 10;
@@ -177,18 +192,23 @@
     .trust-grid {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 24px;
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      padding: 18px 22px;
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      padding: 20px 24px;
+      gap: 18px;
+    }
+
+    .trust-item {
+      padding-right: 14px;
+      border-right: 3px solid var(--gold);
     }
 
     .trust-item strong {
       display: block;
       color: var(--accent);
-      font-size: 0.98rem;
+      font-size: 1rem;
     }
 
     .trust-item span {
@@ -198,7 +218,7 @@
 
     /* الأقسام */
     section {
-      padding: 76px 5%;
+      padding: 80px 5%;
       max-width: 1120px;
       margin: 0 auto;
     }
@@ -209,7 +229,7 @@
     }
 
     .section-title h2 {
-      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
       color: var(--accent);
       font-weight: 900;
       margin-bottom: 6px;
@@ -219,23 +239,23 @@
       color: var(--muted);
     }
 
-    /* عارض البرامج التفاعلي (برنامج واحد + تبديل + سعر) */
+    /* عارض البرامج التفاعلي (برنامج واحد + فيديو البترا فقط) */
     .switcher-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .program-tab {
       background: var(--surface);
       color: var(--accent);
       border: 1px solid var(--border);
-      padding: 10px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -251,7 +271,7 @@
     .showcase-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 28px;
+      border-radius: 30px;
       overflow: hidden;
       box-shadow: var(--shadow);
       display: grid;
@@ -262,32 +282,46 @@
     }
 
     .showcase-card.is-tilting {
-      box-shadow: 0 24px 48px rgba(35, 17, 24, 0.18);
+      box-shadow: 0 26px 52px rgba(35, 17, 24, 0.18);
     }
 
     .media-frame {
       position: relative;
-      min-height: 350px;
-      background: #1a1114;
+      min-height: 360px;
+      background: #180d12;
       overflow: hidden;
     }
 
     .media-frame video {
       width: 100%;
       height: 100%;
-      min-height: 350px;
+      min-height: 360px;
       object-fit: cover;
       display: block;
       transition: transform 0.25s ease;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(35, 17, 24, 0.8);
+      color: #f8e5cc;
+      border: 1px solid rgba(224, 159, 62, 0.45);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
     }
 
     .mute-btn {
       position: absolute;
       bottom: 14px;
       left: 14px;
-      background: rgba(35, 17, 24, 0.78);
+      background: rgba(35, 17, 24, 0.82);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 999px;
       padding: 6px 14px;
       font-size: 0.82rem;
@@ -297,43 +331,30 @@
     }
 
     .showcase-body {
-      padding: 32px 30px;
+      padding: 34px 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    .duration-pill {
+      display: inline-block;
+      background: #f8efe7;
+      color: var(--primary-dark);
+      border: 1px solid #ebd5c3;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
       margin-bottom: 10px;
     }
 
-    .price-tag {
-      background: #fdf0e8;
-      color: var(--primary-dark);
-      border: 1px solid #f0cbb8;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 900;
-      font-size: 1.05rem;
-    }
-
-    .duration-tag {
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
     .showcase-body h3 {
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       color: var(--accent);
       font-weight: 900;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .showcase-body p {
@@ -344,12 +365,12 @@
     .highlights {
       list-style: none;
       display: grid;
-      gap: 8px;
-      margin-top: 14px;
+      gap: 9px;
+      margin-top: 16px;
     }
 
     .highlights li {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--accent-soft);
       font-weight: 700;
     }
@@ -366,7 +387,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-top: 14px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
     }
 
@@ -389,9 +410,9 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 24px;
+      padding: 22px 26px;
       margin-bottom: 22px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 10px 26px rgba(35, 17, 24, 0.05);
       opacity: 0;
       transform: translateY(18px);
       transition: all 0.5s ease;
@@ -406,7 +427,7 @@
       content: '';
       position: absolute;
       right: -39px;
-      top: 24px;
+      top: 26px;
       width: 16px;
       height: 16px;
       border-radius: 50%;
@@ -423,8 +444,8 @@
     .booking-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 36px 28px;
+      border-radius: 28px;
+      padding: 38px 30px;
       max-width: 760px;
       margin: 0 auto;
       box-shadow: var(--shadow);
@@ -434,7 +455,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 18px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .form-group label {
@@ -466,21 +487,6 @@
       grid-column: 1 / -1;
     }
 
-    .estimate-bar {
-      background: #faf3ed;
-      border: 1px dashed var(--primary);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
     /* زر واتساب عائم */
     .whatsapp-float {
       position: fixed;
@@ -488,11 +494,11 @@
       left: 22px;
       background: #25d366;
       color: #fff;
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-radius: 999px;
       text-decoration: none;
       font-weight: 800;
-      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.38);
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.36);
       z-index: 110;
     }
 
@@ -500,8 +506,8 @@
     .site-footer {
       background: #231118;
       color: #f4ece6;
-      margin-top: 50px;
-      border-top: 10px solid #b85d3b;
+      margin-top: 56px;
+      border-top: 10px solid var(--primary);
     }
 
     .film-strip {
@@ -611,7 +617,7 @@
       }
       .media-frame,
       .media-frame video {
-        min-height: 250px;
+        min-height: 260px;
       }
     }
 
@@ -629,7 +635,7 @@
         display: none;
       }
       .hero {
-        padding: 72px 5% 60px;
+        padding: 76px 5% 64px;
       }
     }
   </style>
@@ -638,7 +644,10 @@
 
   <!-- الهيدر -->
   <header>
-    <a href="#" class="logo">جوردن تاكسي <span>تورز</span></a>
+    <a href="#" class="logo">
+      <img src="logo.jpg" alt="Jordan Taxi Tours" class="logo-img" onerror="this.style.display='none'">
+      <span>JORDAN TAXI TOURS</span>
+    </a>
     <nav class="nav-links">
       <a href="#programs">البرامج</a>
       <a href="#route">خط السير</a>
@@ -648,11 +657,11 @@
 
   <!-- الهيرو -->
   <section class="hero">
-    <div class="hero-badge">سيارات خاصة · أسعار واضحة · خدمة على مدار الساعة</div>
+    <div class="hero-badge">سيارات خاصة · مواعيد دقيقة · خدمة على مدار الساعة</div>
     <h1>رحلتك في الأردن..<br>من البحر الميت للبترا ووادي رم</h1>
     <p>توصيل مريح من عمّان والمطار إلى كافة الوجهات السياحية بجداول مرنة وتأكيد فوري عبر واتساب.</p>
     <div class="hero-actions">
-      <a href="#programs" class="btn">استعرض البرامج والأسعار</a>
+      <a href="#programs" class="btn">استعرض البرامج</a>
       <a href="#booking" class="btn btn-ghost">احجز رحلة خاصة</a>
     </div>
   </section>
@@ -665,8 +674,8 @@
         <span>متابعة مواعيد الرحلات والانتظار عند الوصول</span>
       </div>
       <div class="trust-item">
-        <strong>تسعير شفاف</strong>
-        <span>سعر واضح للسيارة الخاصة بدون رسوم مخفية</span>
+        <strong>راحة وخصوصية</strong>
+        <span>سيارة خاصة مكيفة مخصصة لك ولمرافقيك</span>
       </div>
       <div class="trust-item">
         <strong>توقفات مرنة</strong>
@@ -675,27 +684,25 @@
     </div>
   </div>
 
-  <!-- عارض البرامج التفاعلي (برنامج واحد في كل مرة مع تبديل وسعر) -->
+  <!-- عارض البرامج التفاعلي (برنامج واحد + فيديو البترا فقط) -->
   <section id="programs">
     <div class="section-title">
-      <h2>البرامج السياحية والأسعار</h2>
-      <p>بدّل بين البرامج بضغطة واحدة وشاهد الفيديو والتفاصيل والسعر التقديري</p>
+      <h2>البرامج السياحية</h2>
+      <p>بدّل بين البرامج بضغطة واحدة وشاهد التفاصيل واحجز مباشرة</p>
     </div>
 
     <div class="switcher-bar" id="programTabs" role="tablist" aria-label="تبديل البرامج السياحية"></div>
 
     <div class="showcase-card" id="showcaseCard">
       <div class="media-frame">
-        <video id="programVideo" autoplay muted loop playsinline preload="metadata"></video>
+        <span class="media-badge" id="mediaBadge">البترا · فيديو مباشر</span>
+        <video id="programVideo" src="petra.mp4" poster="petra.jpg" autoplay muted loop playsinline preload="metadata"></video>
         <button type="button" class="mute-btn" id="muteToggle">تشغيل الصوت</button>
       </div>
 
       <div class="showcase-body">
         <div>
-          <div class="price-row">
-            <span class="price-tag" id="programPrice">من 95 JOD</span>
-            <span class="duration-tag" id="programDuration">يوم كامل</span>
-          </div>
+          <span class="duration-pill" id="programDuration">10 - 12 ساعة</span>
           <h3 id="programTitle">رحلة البترا ليوم كامل</h3>
           <p id="programDesc">ذهاب وعودة بسيارة خاصة مع استراحات قهوة وتصوير على الطريق الصحراوي أو الملوكي.</p>
           <ul class="highlights" id="programHighlights"></ul>
@@ -712,7 +719,7 @@
     </div>
   </section>
 
-  <!-- خط سير طريق الأردن -->
+  <!-- خط السير -->
   <section id="route">
     <div class="section-title">
       <h2>خط سير «طريق الأردن»</h2>
@@ -768,11 +775,6 @@
             <label for="notes">ملاحظات إضافية (اختياري)</label>
             <input type="text" id="notes" placeholder="مثال: وقت الانطلاق المفضل أو وجود حقائب كثيرة" />
           </div>
-        </div>
-
-        <div class="estimate-bar">
-          <span>السعر التقديري للبرنامج:</span>
-          <span id="formPriceEstimate">95 JOD</span>
         </div>
 
         <button type="submit" class="btn" style="width: 100%; font-size: 1.05rem;">إرسال الطلب عبر واتساب</button>
@@ -834,16 +836,16 @@
     // رقم الواتساب (بدون + أو أصفار بالبداية)
     const WHATSAPP_NUMBER = "962787065083";
 
-    // بيانات البرامج (عدّل الأسعار حسب تسعيرتك الحالية)
+    // فيديو البترا ظاهر دائماً في العارض
+    const PETRA_VIDEO = "petra.mp4";
+    const PETRA_POSTER = "petra.jpg";
+
     const PROGRAMS = [
       {
         id: "petra",
         tab: "البترا",
         title: "رحلة البترا ليوم كامل",
-        price: "95 JOD",
         duration: "10 - 12 ساعة",
-        video: "petra.mp4",
-        poster: "petra.jpg",
         desc: "ذهاب وعودة بسيارة خاصة مع استراحات قهوة وتصوير على الطريق الصحراوي أو الملوكي.",
         highlights: [
           "انطلاق مرن من عمّان أو الفندق",
@@ -855,10 +857,7 @@
         id: "petra-wadi-rum",
         tab: "البترا + وادي رم",
         title: "البترا + وادي رم",
-        price: "145 JOD",
         duration: "يوم كامل / مبيت حسب الطلب",
-        video: "wadi-rum.mp4",
-        poster: "wadi-rum.jpg",
         desc: "الجمع بين سحر التاريخ في البترا وهدوء الصحراء في وادي رم ضمن جدول مرتب ومريح.",
         highlights: [
           "تنسيق سلس بين البترا ووادي رم",
@@ -870,10 +869,7 @@
         id: "dead-sea",
         tab: "البحر الميت",
         title: "جولة البحر الميت",
-        price: "55 JOD",
         duration: "5 - 7 ساعات",
-        video: "dead-sea.mp4",
-        poster: "dead-sea.jpg",
         desc: "انطلاق صباحي مرن، توصيل لأفضل المنتجعات أو الشواطئ، والعودة في الوقت الذي يناسبك.",
         highlights: [
           "توصيل مباشر إلى المنتجعات والشواطئ",
@@ -885,10 +881,7 @@
         id: "airport",
         tab: "استقبال المطار",
         title: "استقبال وتوصيل المطار",
-        price: "35 JOD",
         duration: "حسب الوجهة",
-        video: "dead-sea.mp4",
-        poster: "dead-sea.jpg",
         desc: "استقبال مباشر في مطار الملكة علياء الدولي وتوصيل آمن إلى عمّان أو أي محافظة.",
         highlights: [
           "متابعة مواعيد الهبوط والتأخير",
@@ -917,13 +910,13 @@
         const tab = document.createElement('button');
         tab.type = 'button';
         tab.className = 'program-tab' + (idx === activeIndex ? ' active' : '');
-        tab.textContent = `${prog.tab} · ${prog.price}`;
-        tab.addEventListener('click', () => setActiveProgram(idx, false));
+        tab.textContent = prog.tab;
+        tab.addEventListener('click', () => setActiveProgram(idx, true));
         tabsContainer.appendChild(tab);
 
         const opt = document.createElement('option');
         opt.value = prog.id;
-        opt.textContent = `${prog.title} (${prog.price})`;
+        opt.textContent = prog.title;
         selectEl.appendChild(opt);
       });
     }
@@ -936,20 +929,17 @@
         t.classList.toggle('active', i === activeIndex);
       });
 
-      document.getElementById('programPrice').textContent = prog.price;
       document.getElementById('programDuration').textContent = prog.duration;
       document.getElementById('programTitle').textContent = prog.title;
       document.getElementById('programDesc').textContent = prog.desc;
-      document.getElementById('formPriceEstimate').textContent = prog.price;
+      document.getElementById('mediaBadge').textContent = `${prog.tab} · فيديو البترا`;
 
       const ul = document.getElementById('programHighlights');
       ul.innerHTML = prog.highlights.map(item => `<li>${item}</li>`).join('');
 
-      if (videoEl.dataset.currentSrc !== prog.video) {
-        videoEl.dataset.currentSrc = prog.video;
-        videoEl.poster = prog.poster;
-        videoEl.src = prog.video;
-        videoEl.load();
+      if (videoEl.getAttribute('src') !== PETRA_VIDEO) {
+        videoEl.poster = PETRA_POSTER;
+        videoEl.src = PETRA_VIDEO;
         videoEl.play().catch(() => {});
       }
 
@@ -959,7 +949,6 @@
 
       document.getElementById('bookCurrentBtn').onclick = () => {
         selectEl.value = prog.id;
-        document.getElementById('formPriceEstimate').textContent = prog.price;
       };
     }
 
@@ -1006,12 +995,12 @@
       const rect = showcaseCard.getBoundingClientRect();
       const x = (clientX - rect.left) / rect.width - 0.5;
       const y = (clientY - rect.top) / rect.height - 0.5;
-      const rotateY = x * 8;
-      const rotateX = -y * 8;
+      const rotateY = x * 7;
+      const rotateX = -y * 7;
 
       showcaseCard.classList.add('is-tilting');
       showcaseCard.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-      videoEl.style.transform = `scale(1.04) translate3d(${(-x * 8).toFixed(1)}px, ${(-y * 8).toFixed(1)}px, 0)`;
+      videoEl.style.transform = `scale(1.03) translate3d(${(-x * 8).toFixed(1)}px, ${(-y * 8).toFixed(1)}px, 0)`;
     }
 
     function resetTilt() {
@@ -1038,7 +1027,6 @@
 
       let message = `مرحباً، أرغب في حجز رحلة:\n`;
       message += `• البرنامج: ${prog.title}\n`;
-      message += `• السعر التقديري: ${prog.price}\n`;
       message += `• التاريخ: ${date}\n`;
       message += `• عدد الركاب: ${passengers}\n`;
       message += `• مكان الاستلام: ${pickup}\n`;
