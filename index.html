@@ -268,6 +268,20 @@ margin:4px 0;
 
 .section-title p{color:var(--muted)}
 
+.offer-banner{
+max-width:860px;
+margin:0 auto 20px;
+padding:10px 20px;
+border-radius:999px;
+background:var(--dark);
+color:#ffe4b5;
+border:1px solid rgba(231,189,120,.55);
+text-align:center;
+font-weight:800;
+font-size:.92rem;
+display:none;
+}
+
 .switcher-bar{
 display:flex;
 flex-wrap:wrap;
@@ -737,6 +751,8 @@ EN
 <p data-i18n="programSubheading">اختر وجهتك وشاهد تفاصيل الرحلة والفيديو الخاص بها</p>
 </div>
 
+<div class="offer-banner" id="offerBanner"></div>
+
 <div class="switcher-bar" id="programTabs" role="tablist"></div>
 
 <div class="showcase-card" id="showcaseCard">
@@ -964,6 +980,8 @@ const REPO_RAW = "https://raw.githubusercontent.com/Yazan-Arekat/jordan-trips/ma
 let currentLanguage = localStorage.getItem("jtt-language") || "ar";
 
 let activeIndex = 0;
+
+let latestOfferBanner = null;
 
 const translations = {
 
@@ -1240,6 +1258,18 @@ function t(key){
 return translations[currentLanguage][key] || key;
 }
 
+function applyOfferBanner(){
+const el=document.getElementById("offerBanner");
+const text=latestOfferBanner?.[currentLanguage];
+if(!el)return;
+if(text && text.trim()){
+el.textContent=text;
+el.style.display="block";
+}else{
+el.style.display="none";
+}
+}
+
 function renderTabsAndSelect(){
 
 tabsContainer.innerHTML="";
@@ -1368,6 +1398,8 @@ renderTabsAndSelect();
 
 setActiveProgram(activeIndex,true);
 
+applyOfferBanner();
+
 localStorage.setItem("jtt-language",currentLanguage);
 
 }
@@ -1493,6 +1525,37 @@ entry.target.classList.add("visible");
 },{threshold:.18});
 
 document.querySelectorAll(".step").forEach(step=>observer.observe(step));
+
+import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async ({ initializeApp }) => {
+  const { getFirestore, doc, getDoc } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDTLfYDPQJBJaOs04vwh-hB0e_H8KSs-ow",
+    authDomain: "jordan-taxi-d887e.firebaseapp.com",
+    projectId: "jordan-taxi-d887e",
+    storageBucket: "jordan-taxi-d887e.firebasestorage.app",
+    messagingSenderId: "140225806463",
+    appId: "1:140225806463:web:7c11db67ec34cf988e3f4a"
+  };
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const snap = await getDoc(doc(db, "siteConfig", "main"));
+    if (!snap.exists()) return;
+    const data = snap.data();
+
+    latestOfferBanner = data.offerBanner || null;
+    applyOfferBanner();
+
+    if (Array.isArray(data.programs) && data.programs.length > 0) {
+      PROGRAMS.length = 0;
+      PROGRAMS.push(...data.programs);
+      renderTabsAndSelect();
+      setActiveProgram(0, true);
+    }
+  } catch (_) {}
+});
 
 </script>
 
