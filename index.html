@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رحلات الأردن | البحر الميت - البترا - وادي رم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdf8f3;
+      --surface: #ffffff;
+      --primary: #b85d3b; /* لون وردي/صحراوي دافئ */
+      --primary-dark: #8f4226;
+      --accent: #2c3e35; /* أخضر داكن */
+      --text: #2a2421;
+      --muted: #6b5e55;
+      --border: #e8ddd3;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* الهيدر */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 248, 243, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff !important;
+      padding: 10px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* الهيرو */
+    .hero {
+      padding: 80px 5% 60px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(44, 62, 53, 0.85), rgba(184, 93, 59, 0.75)),
+                  url('https://images.unsplash.com/photo-1580834341580-8c17a3a630ca?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #fff;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    /* الأقسام العامة */
+    section {
+      padding: 70px 5%;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* خط سير طريق الأردن */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      padding-right: 30px;
+      border-right: 3px dashed var(--primary);
+    }
+
+    .step {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+
+    .step.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step::before {
+      content: '';
+      position: absolute;
+      right: -39px;
+      top: 24px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg);
+    }
+
+    .step h3 {
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    /* البرامج */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-body h3 {
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    /* نموذج الحجز */
+    .booking-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fdfbf9;
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    /* زر واتساب العائم */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #25d366;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+      z-index: 99;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 5%;
+      background: var(--accent);
+      color: #f3ede6;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+      .hero {
+        padding: 60px 5% 45px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <a href="#" class="logo">طريق الأردن للرحلات</a>
+    <nav class="nav-links">
+      <a href="#route">خط السير</a>
+      <a href="#programs">البرامج</a>
+      <a href="#booking" class="btn">احجز رحلتك</a>
+    </nav>
+  </header>
+
+  <!-- الهيرو -->
+  <section class="hero">
+    <h1>رحلتك في الأردن..<br>من البحر الميت للبترا ووادي رم</h1>
+    <p>توصيل مريح بسيارات حديثة، جداول مرنة، وسائقين بخبرة عالية ليكون يومك خالي من أي توتر.</p>
+    <a href="#booking" class="btn">اطلب عرض سعر عبر واتساب</a>
+  </section>
+
+  <!-- خط سير طريق الأردن -->
+  <section id="route">
+    <div class="section-title">
+      <h2>خط سير «طريق الأردن»</h2>
+      <p>معك بكل محطة في رحلتك خطوة بخطوة</p>
+    </div>
+    <div class="timeline">
+      <div class="step">
+        <h3>1. الاستلام والتوجّه إلى البحر الميت</h3>
+        <p>استلام مباشر من فندقك أو المطار في الوقت المحدد، وانطلاق مريح نحو أخفض نقطة على سطح الأرض.</p>
+      </div>
+      <div class="step">
+        <h3>2. المدينة الوردية (البترا)</h3>
+        <p>توصيل سلس إلى بوابة البترا مع وقت مفتوح للاستمتاع بالسيق والخزنة والتصوير على راحتك.</p>
+      </div>
+      <div class="step">
+        <h3>3. صحراء وادي رم</h3>
+        <p>ختام الرحلة بين الجبال الرملية ومشاهدة الغروب في وادي رم مع عودة آمنة لوجهتك.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- البرامج -->
+  <section id="programs">
+    <div class="section-title">
+      <h2>البرامج الأكثر طلباً</h2>
+      <p>اختر البرنامج المناسب لك وسننسّق باقي التفاصيل</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1548786811-dd6e453ccca7?auto=format&fit=crop&w=800&q=80" alt="البترا">
+        <div class="card-body">
+          <div>
+            <h3>رحلة البترا ليوم كامل</h3>
+            <p>ذهاب وعودة بسيارة خاصة مع استراحات قهوة وتصوير على الطريق الصحراوي أو الملوكي.</p>
+          </div>
+          <a href="#booking" class="btn" onclick="selectProgram('رحلة البترا ليوم كامل')">احجز هذا البرنامج</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1589825743636-85f0a2141b87?auto=format&fit=crop&w=800&q=80" alt="وادي رم">
+        <div class="card-body">
+          <div>
+            <h3>البترا + وادي رم</h3>
+            <p>الجمع بين سحر التاريخ في البترا وهدوء الصحراء في وادي رم ضمن جدول مرتب ومريح.</p>
+          </div>
+          <a href="#booking" class="btn" onclick="selectProgram('البترا + وادي رم')">احجز هذا البرنامج</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1579606032821-4e6161c81bd3?auto=format&fit=crop&w=800&q=80" alt="البحر الميت">
+        <div class="card-body">
+          <div>
+            <h3>جولة البحر الميت</h3>
+            <p>انطلاق صباحي مرن، توصيل لأفضل المنتجعات أو الشواطئ، والعودة في الوقت الذي يناسبك.</p>
+          </div>
+          <a href="#booking" class="btn" onclick="selectProgram('جولة البحر الميت')">احجز هذا البرنامج</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نموذج الحجز لواتساب -->
+  <section id="booking">
+    <div class="section-title">
+      <h2>احجز رحلتك الآن</h2>
+      <p>املأ البيانات وسيتم فتح رسالة واتساب جاهزة ومرتبة مباشرة</p>
+    </div>
+
+    <div class="booking-box">
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="program">البرنامج المطلوب</label>
+            <select id="program" required>
+              <option value="رحلة البترا ليوم كامل">رحلة البترا ليوم كامل</option>
+              <option value="البترا + وادي رم">البترا + وادي رم</option>
+              <option value="جولة البحر الميت">جولة البحر الميت</option>
+              <option value="جولة شاملة (البحر الميت - البترا - وادي رم)">جولة شاملة (البحر الميت - البترا - وادي رم)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="date">تاريخ الرحلة</label>
+            <input type="date" id="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="passengers">عدد الركاب</label>
+            <input type="number" id="passengers" min="1" max="20" value="2" required />
+          </div>
+
+          <div class="form-group">
+            <label for="pickup">مكان الاستلام / اسم الفندق</label>
+            <input type="text" id="pickup" placeholder="مثال: عمّان - الدوار السابع أو المطار" required />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="notes">ملاحظات إضافية (اختياري)</label>
+            <input type="text" id="notes" placeholder="مثال: وقت الانطلاق المفضل أو وجود حقائب كثيرة" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; font-size: 1.05rem;">إرسال الطلب عبر واتساب</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- زر واتساب عائم -->
+  <a href="https://wa.me/962790000000" target="_blank" class="whatsapp-float">تواصل واتساب</a>
+
+  <footer>
+    <p>© 2026 طريق الأردن للرحلات — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script>
+    // *** غيّر رقم الواتساب هون (بدون + أو أصفار بالبداية) ***
+    const WHATSAPP_NUMBER = "962787065083";
+
+    // تحديث رقم زر الواتساب العائم تلقائياً
+    document.querySelector('.whatsapp-float').href = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+    // اختيار البرنامج عند الضغط على زر الكارت
+    function selectProgram(programName) {
+      document.getElementById('program').value = programName;
+    }
+
+    // أنيميشن ظهور خط السير عند التمرير
+    const steps = document.querySelectorAll('.step');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    steps.forEach(step => observer.observe(step));
+
+    // إرسال النموذج إلى واتساب
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const program = document.getElementById('program').value;
+      const date = document.getElementById('date').value;
+      const passengers = document.getElementById('passengers').value;
+      const pickup = document.getElementById('pickup').value;
+      const notes = document.getElementById('notes').value;
+
+      let message = `مرحباً، أرغب في حجز رحلة:\n`;
+      message += `• البرنامج: ${program}\n`;
+      message += `• التاريخ: ${date}\n`;
+      message += `• عدد الركاب: ${passengers}\n`;
+      message += `• مكان الاستلام: ${pickup}\n`;
+      if (notes.trim() !== '') {
+        message += `• ملاحظات: ${notes}\n`;
+      }
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    });
+  </script>
+
+</body>
+</html>
