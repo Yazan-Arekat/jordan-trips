@@ -11,9 +11,9 @@
     :root {
       --bg: #fdf8f3;
       --surface: #ffffff;
-      --primary: #b85d3b; /* لون وردي/صحراوي دافئ */
+      --primary: #b85d3b;
       --primary-dark: #8f4226;
-      --accent: #2c3e35; /* أخضر داكن */
+      --accent: #2c3e35;
       --text: #2a2421;
       --muted: #6b5e55;
       --border: #e8ddd3;
@@ -287,13 +287,122 @@
       z-index: 99;
     }
 
-    footer {
-      text-align: center;
-      padding: 30px 5%;
-      background: var(--accent);
-      color: #f3ede6;
-      margin-top: 40px;
-      font-size: 0.9rem;
+    /* فوتر JORDAN TAXI TOURS */
+    .site-footer {
+      background: #231118;
+      color: #f4ece6;
+      margin-top: 50px;
+      border-top: 10px solid #b85d3b;
+    }
+
+    .film-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(18px, 1fr));
+      gap: 10px;
+      padding: 16px 4%;
+      background: #2a141d;
+    }
+
+    .film-strip span {
+      height: 16px;
+      border-radius: 2px;
+      background: #f5efe8;
+      opacity: 0.9;
+    }
+
+    .film-strip span:nth-child(3n) {
+      background: #6a3d49;
+      opacity: 1;
+    }
+
+    .footer-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 36px 5% 24px;
+    }
+
+    .footer-brand {
+      font-size: clamp(2.1rem, 6vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: #f5efe8;
+      text-align: left;
+      direction: ltr;
+      margin-bottom: 34px;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(245, 239, 232, 0.2);
+    }
+
+    .footer-col h4 {
+      font-size: 0.95rem;
+      color: #d8c8be;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .footer-col p {
+      font-size: 0.95rem;
+      color: #f5efe8;
+      margin-bottom: 10px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: #f5efe8;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(245, 239, 232, 0.55);
+      padding-bottom: 3px;
+      width: fit-content;
+    }
+
+    .footer-links a:hover {
+      color: #e69d7e;
+      border-bottom-color: #e69d7e;
+    }
+
+    .footer-phone {
+      display: inline-block;
+      direction: ltr;
+      color: #f5efe8;
+      text-decoration: none;
+      font-weight: 700;
+      border-bottom: 1px dashed rgba(245, 239, 232, 0.55);
+      padding-bottom: 3px;
+    }
+
+    .footer-bottom {
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(245, 239, 232, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #cfc0b7;
+      direction: ltr;
+    }
+
+    @media (max-width: 780px) {
+      .footer-cols {
+        grid-template-columns: 1fr;
+      }
+      .footer-brand {
+        text-align: center;
+      }
     }
 
     @media (max-width: 640px) {
@@ -402,6 +511,7 @@
           <div class="form-group">
             <label for="program">البرنامج المطلوب</label>
             <select id="program" required>
+              <option value="استقبال المطار">استقبال المطار</option>
               <option value="رحلة البترا ليوم كامل">رحلة البترا ليوم كامل</option>
               <option value="البترا + وادي رم">البترا + وادي رم</option>
               <option value="جولة البحر الميت">جولة البحر الميت</option>
@@ -436,20 +546,64 @@
   </section>
 
   <!-- زر واتساب عائم -->
-  <a href="https://wa.me/962790000000" target="_blank" class="whatsapp-float">تواصل واتساب</a>
+  <a href="https://wa.me/962787065083" target="_blank" rel="noopener" class="whatsapp-float">تواصل واتساب</a>
 
-  <footer>
-    <p>© 2026 طريق الأردن للرحلات — جميع الحقوق محفوظة</p>
+  <!-- فوتر JORDAN TAXI TOURS -->
+  <footer class="site-footer">
+    <div class="film-strip" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="footer-inner">
+      <div class="footer-brand">JORDAN TAXI TOURS</div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>جوردن تاكسي تورز</h4>
+          <p>جولات سياحية وتوصيل مطار بسيارة خاصة، من عمّان لكل الأردن.</p>
+          <a class="footer-phone" href="tel:+962787065083">0787 065 083</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>البرامج</h4>
+          <ul class="footer-links">
+            <li><a href="#booking" onclick="selectProgram('استقبال المطار')">استقبال المطار</a></li>
+            <li><a href="#booking" onclick="selectProgram('جولة البحر الميت')">البحر الميت</a></li>
+            <li><a href="#booking" onclick="selectProgram('البترا + وادي رم')">البترا ووادي رم</a></li>
+            <li><a href="#booking" onclick="selectProgram('جولة شاملة (البحر الميت - البترا - وادي رم)')">برنامج خاص</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>تواصل</h4>
+          <ul class="footer-links">
+            <li><a id="footer-whatsapp" href="https://wa.me/962787065083" target="_blank" rel="noopener">واتساب</a></li>
+            <li><a href="https://www.facebook.com/JordanTaxiamman?mibextid=ZbWKwL" target="_blank" rel="noopener">فيسبوك</a></li>
+            <li><a href="https://instagram.com/jordantaxitours?igshid=ZDdkNTZiNTM=" target="_blank" rel="noopener">انستغرام</a></li>
+            <li><a href="https://www.facebook.com/JordanTaxiamman?mibextid=ZbWKwL" target="_blank" rel="noopener">على الخريطة</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Jordan Taxi Tours 2026 © · عمّان · Design: 8B</span>
+        <span>نموذج من تصميم Sidequests Studio · 0799487317 · 0797769090</span>
+      </div>
+    </div>
   </footer>
 
   <script>
-    // *** غيّر رقم الواتساب هون (بدون + أو أصفار بالبداية) ***
+    // رقم الواتساب (بدون + أو أصفار بالبداية)
     const WHATSAPP_NUMBER = "962787065083";
 
-    // تحديث رقم زر الواتساب العائم تلقائياً
+    // تحديث روابط الواتساب تلقائياً
     document.querySelector('.whatsapp-float').href = `https://wa.me/${WHATSAPP_NUMBER}`;
+    document.getElementById('footer-whatsapp').href = `https://wa.me/${WHATSAPP_NUMBER}`;
 
-    // اختيار البرنامج عند الضغط على زر الكارت
+    // اختيار البرنامج عند الضغط على زر الكارت أو الفوتر
     function selectProgram(programName) {
       document.getElementById('program').value = programName;
     }
