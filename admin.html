@@ -50,7 +50,7 @@
       border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-top: 14px; background: #fdfcfa;
     }
     .prog-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .status { font-weight: 800; margin-top: 10px; font-size: .92rem; }
+    .status { font-weight: 800; margin-top: 10px; font-size: .92rem; word-break: break-word; }
     .hidden { display: none; }
   </style>
 </head>
@@ -72,7 +72,7 @@
       <form id="loginForm" class="grid-2">
         <div>
           <label for="email">البريد الإلكتروني</label>
-          <input id="email" type="email" required placeholder="admin@example.com" />
+          <input id="email" type="email" required placeholder="mohammadarekat5@gmail.com" />
         </div>
         <div>
           <label for="password">كلمة المرور</label>
@@ -242,6 +242,7 @@
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       loginStatus.textContent = "جاري التحقق...";
+      loginStatus.style.color = "var(--dark)";
       try {
         await signInWithEmailAndPassword(
           auth,
