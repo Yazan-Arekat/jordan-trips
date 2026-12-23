@@ -160,6 +160,36 @@ header{background:rgba(12,16,13,.88);backdrop-filter:blur(18px)}
 #reviews{background:linear-gradient(135deg,#101915,#151c19);text-align:center;border-block:1px solid var(--line)}
 .review-card{max-width:850px;margin:24px auto;padding:clamp(22px,5vw,46px);border:1px solid #8c754b;border-radius:18px;background:#141d19;box-shadow:0 18px 50px #0003;text-align:start}
 .review-person{display:flex;align-items:center;gap:14px}.review-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#c5a46b;color:#151915;font-weight:700;font-size:1.4rem;flex:none}.review-stars{color:#e9c47e;letter-spacing:3px;direction:ltr;display:inline-block}.review-copy{margin:20px 0;white-space:pre-line;overflow-wrap:anywhere;line-height:1.9}.review-note{color:var(--muted);font-size:.85rem}.review-controls,.review-links{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.review-dots{display:flex;gap:5px}.review-dots button{width:28px;height:32px;border:0;background:transparent;color:#a29a87;cursor:pointer;font-size:18px}.review-dots button[aria-current=true]{color:#e9c47e}.review-kicker{color:#e9c47e;letter-spacing:3px;font-size:.8rem}.review-google{margin-inline-start:auto;font-weight:700;color:#e9c47e;direction:ltr}
+
+/* Cinematic scroll motion — progressive enhancement */
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--sand);transform:scaleX(0);transform-origin:left;z-index:100;pointer-events:none}
+.motion-ready .hero-film{transform:translateY(var(--film-y,0px)) scale(1.12);transform-origin:center;will-change:transform}
+.motion-ready .hero-grid>div{transform:translateY(var(--hero-y,0px));}
+.motion-ready .hero .wrap{animation:none}
+.motion-ready .hero-grid>div>*{animation:cinematic-enter 2.2s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--intro,0)*220ms)}
+@keyframes cinematic-enter{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.motion-ready .scroll-reveal{opacity:var(--reveal-opacity,1);transform:translate3d(0,var(--reveal-y,0px),0) rotate(var(--reveal-angle,0deg));transform-origin:center;}
+.motion-ready .scroll-reveal:focus-within{opacity:1;transform:none}
+.motion-ready .media{overflow:hidden}.motion-ready .media video{transform:scale(var(--media-scale,1));transform-origin:center}
+.motion-ready .review-swap{animation:review-enter .65s cubic-bezier(.2,.75,.2,1) both}
+@keyframes review-enter{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.motion-ready .hero-film{transform:translateY(var(--film-y,0px)) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.scroll-progress{display:none}.motion-ready .scroll-reveal,.motion-ready .hero-film,.motion-ready .hero-grid>div,.motion-ready .media video{transform:none!important;opacity:1!important}.motion-ready .hero-grid>div>*,.motion-ready .review-swap{animation:none!important}}
+
+
+/* All guest reviews visible together; slow cinematic reveal. */
+.review-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;align-items:stretch;margin-block:32px}
+.review-grid .review-card{grid-column:span 2;max-width:none;margin:0;padding:24px;min-width:0;display:flex;flex-direction:column;border-radius:8px;transition:opacity 1.6s ease-out,transform 1.8s cubic-bezier(.2,.65,.2,1),box-shadow .7s,border-color .7s;}
+.review-grid .review-card:nth-child(4){grid-column:2/span 2}
+.review-grid .review-card:nth-child(5){grid-column:4/span 2}
+.review-grid .review-card:hover{border-color:var(--sand);box-shadow:0 24px 55px #0007;transform:translate3d(0,calc(var(--reveal-y,0px) - 6px),0) rotate(var(--reveal-angle,0deg))}
+.review-grid .review-person{flex-wrap:wrap;gap:10px}.review-grid .review-person strong{overflow-wrap:anywhere}.review-grid .review-google{font-size:.8rem}.review-grid .review-copy{font-size:.96rem;flex:1}.review-grid .review-note{margin-top:auto}
+.motion-ready .scroll-reveal{transition:opacity 1.5s ease-out,transform 1.8s cubic-bezier(.2,.65,.2,1)}
+.motion-ready .hero-film,.motion-ready .hero-grid>div,.motion-ready .media video{transition:transform 1.2s ease-out}
+@media(max-width:1000px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-grid .review-card:nth-child(n){grid-column:auto}.review-grid .review-card:last-child{grid-column:1/-1;width:calc(50% - 10px);justify-self:center}}
+@media(max-width:600px){.review-grid{grid-template-columns:1fr}.review-grid .review-card:last-child{width:100%}}
+@media(prefers-reduced-motion:reduce){.review-grid .review-card:hover{transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -257,7 +287,7 @@ header{background:rgba(12,16,13,.88);backdrop-filter:blur(18px)}
   </div>
 </section>
 
-<section id="reviews" class="block"><div class="wrap"><div class="title"><div class="review-kicker">GOOGLE REVIEWS</div><h2 id="reviewHeading"></h2><p id="reviewSub"></p></div><article class="review-card" id="reviewCard"><div class="review-person"><span class="review-avatar" id="reviewAvatar" aria-hidden="true"></span><div><strong id="reviewName" dir="auto"></strong><div class="review-stars" aria-label="5/5">★★★★★</div></div><span class="review-google">Google</span></div><p class="review-copy" id="reviewCopy"></p><p class="review-note" id="reviewNote"></p></article><div class="review-controls"><button type="button" class="btn ghost small" id="reviewPrev"></button><div class="review-dots" id="reviewDots"></div><button type="button" class="btn ghost small" id="reviewNext"></button><button type="button" class="btn ghost small" id="reviewPause"></button></div><div class="review-links"><a class="btn ghost" id="reviewAll" href="https://maps.app.goo.gl/f62Ma7ssseuFwDjc9" target="_blank" rel="noopener"></a></div></div></section>
+<section id="reviews" class="block"><div class="wrap"><div class="title"><div class="review-kicker">GOOGLE REVIEWS</div><h2 id="reviewHeading"></h2><p id="reviewSub"></p></div><div class="review-grid" id="reviewGrid"></div><div class="review-links"><a class="btn ghost" id="reviewAll" href="https://maps.app.goo.gl/f62Ma7ssseuFwDjc9" target="_blank" rel="noopener"></a></div></div></section>
 <section id="booking" class="block">
   <div class="wrap book">
     <div class="title">
@@ -273,6 +303,8 @@ header{background:rgba(12,16,13,.88);backdrop-filter:blur(18px)}
         <div><label for="time" data-i18n="fieldTime"></label><input type="time" id="time"></div>
         <div><label for="passengers" data-i18n="fieldPassengers"></label><input type="number" id="passengers" min="1" max="20" value="2" required></div>
         <div><label for="pickup" data-i18n="fieldPickup"></label><input type="text" id="pickup" required></div>
+        <div class="full" id="airportNamesGroup" hidden><label for="airportNames" data-i18n="fieldAirportNames"></label><input type="text" id="airportNames"></div>
+        <div class="full" id="bagsGroup" hidden><label for="bags" data-i18n="fieldBags"></label><input type="number" id="bags" min="0" step="1"></div>
         <div class="full" id="flightGroup" hidden><label for="flight" data-i18n="fieldFlight"></label><input type="text" id="flight" dir="ltr" placeholder="RJ 112"></div>
         <div class="full"><label for="notes" data-i18n="fieldNotes"></label><input type="text" id="notes"></div>
       </div>
@@ -331,15 +363,15 @@ heroPrograms:"استعرض البرامج", heroBook:"احجز رحلة خاصة
 heroNote:"سيارات خاصة، مواعيد دقيقة، خدمة على مدار الساعة",
 trust1Title:"استقبال مطار دقيق", trust1Desc:"متابعة مواعيد الرحلات والانتظار عند الوصول",
 trust2Title:"راحة وخصوصية", trust2Desc:"سيارة خاصة مكيفة مخصصة لك ولمرافقيك",
-trust3Title:"توقفات مرنة", trust3Desc:"توقف للتصوير والقهوة حسب رغبتك",
+trust3Title:"توقفات مرنة", trust3Desc:"برامج مرنة حسب وقتك، مع توقفات للتصوير والقهوة حسب رغبتك",
 programHeading:"برامجنا السياحية", programSubheading:"اختر وجهتك وشاهد تفاصيل الرحلة",
 routeHeading:"خط سير الرحلة", routeSubheading:"خدمة منظمة ومرنة من لحظة الاستلام حتى الوصول إلى وجهتك",
 step1Title:"الاستلام من موقعك", step1Desc:"استلام مباشر من فندقك أو المطار في الوقت المحدد، والانطلاق بسيارة خاصة ومريحة.",
 step2Title:"اكتشاف الوجهة", step2Desc:"زيارة الأماكن السياحية والاستمتاع بالوقت المخصص للتجول والتصوير حسب برنامجك.",
 step3Title:"العودة بأمان وراحة", step3Desc:"العودة إلى الفندق أو الوجهة التي تختارها مع إمكانية تنسيق التوقفات خلال الطريق.",
 bookingHeading:"احجز رحلتك الآن", bookingSubheading:"عبّي التفاصيل وبتتجهز رسالة واتساب بطلب الحجز. أو اتصل مباشرة:",
-fieldName:"الاسم", fieldProgram:"البرنامج المطلوب", fieldDate:"تاريخ الرحلة", fieldTime:"وقت الانطلاق (اختياري)",
-fieldPassengers:"عدد الركاب", fieldPickup:"مكان الاستلام / اسم الفندق", fieldFlight:"رقم الرحلة الجوية (اختياري)", fieldNotes:"ملاحظات إضافية (اختياري)",
+fieldAirportNames:"أسماء المسافرين", fieldBags:"عدد الحقائب", messageAirportNames:"أسماء المسافرين", messageBags:"عدد الحقائب", fieldName:"الاسم", fieldProgram:"البرنامج المطلوب", fieldDate:"تاريخ الرحلة", fieldTime:"وقت الانطلاق (اختياري)",
+fieldPassengers:"عدد الركاب", fieldPickup:"مكان الاستلام / اسم الفندق", fieldFlight:"رقم الرحلة الجوية", fieldNotes:"ملاحظات إضافية (اختياري)",
 pickupPlaceholder:"مثال: عمّان - الدوار السابع أو المطار", notesPlaceholder:"مثلاً: حقائب كثيرة أو كرسي أطفال",
 submitBooking:"إرسال الطلب عبر واتساب", bookThisProgram:"احجز هذا البرنامج",
 prev:"السابق", next:"التالي", mute:"كتم الصوت", unmute:"تشغيل الصوت", whatsappFloat:"تواصل واتساب",
@@ -357,15 +389,15 @@ heroPrograms:"Explore Tours", heroBook:"Book a Private Tour",
 heroNote:"Private cars, punctual service, available 24/7",
 trust1Title:"Reliable Airport Pickup", trust1Desc:"Flight tracking and pickup coordination upon arrival",
 trust2Title:"Comfort & Privacy", trust2Desc:"A private, air-conditioned vehicle just for you",
-trust3Title:"Flexible Stops", trust3Desc:"Enjoy photo and coffee stops whenever you like",
+trust3Title:"Flexible Stops", trust3Desc:"Flexible itineraries tailored to your schedule, with photo and coffee stops whenever you like",
 programHeading:"Our Tour Packages", programSubheading:"Choose your destination and see the tour details",
 routeHeading:"How Your Trip Works", routeSubheading:"Organized and flexible service from pickup to your destination",
 step1Title:"Pickup From Your Location", step1Desc:"We pick you up from your hotel or the airport on time in a comfortable private vehicle.",
 step2Title:"Discover Your Destination", step2Desc:"Visit the attractions and enjoy time for sightseeing and photography according to your itinerary.",
 step3Title:"Safe and Comfortable Return", step3Desc:"Return to your hotel or preferred destination, with flexible stops along the way.",
 bookingHeading:"Book Your Trip Now", bookingSubheading:"Fill in the details to prepare a WhatsApp booking message. Or call us:",
-fieldName:"Your Name", fieldProgram:"Select Your Tour", fieldDate:"Travel Date", fieldTime:"Pickup Time (Optional)",
-fieldPassengers:"Number of Passengers", fieldPickup:"Pickup Location / Hotel Name", fieldFlight:"Flight Number (Optional)", fieldNotes:"Additional Notes (Optional)",
+fieldAirportNames:"Passenger Names", fieldBags:"Number of Bags", messageAirportNames:"Passenger Names", messageBags:"Number of Bags", fieldName:"Your Name", fieldProgram:"Select Your Tour", fieldDate:"Travel Date", fieldTime:"Pickup Time (Optional)",
+fieldPassengers:"Number of Passengers", fieldPickup:"Pickup Location / Hotel Name", fieldFlight:"Flight Number", fieldNotes:"Additional Notes (Optional)",
 pickupPlaceholder:"Example: Amman - 7th Circle or Airport", notesPlaceholder:"Example: extra luggage or child seat",
 submitBooking:"Send Booking Request via WhatsApp", bookThisProgram:"Book This Tour",
 prev:"Previous", next:"Next", mute:"Mute Sound", unmute:"Enable Sound", whatsappFloat:"Chat on WhatsApp",
@@ -410,12 +442,13 @@ const PROGRAMS = [
  title:{ar:"استقبال وتوصيل المطار",en:"Airport Pickup & Transfer"},
  duration:{ar:"حسب الوجهة",en:"Depending on Destination"},
  video:"",
- desc:{ar:"استقبال مباشر في مطار الملكة علياء الدولي وتوصيل آمن إلى عمّان أو أي محافظة في الأردن.",
-       en:"Enjoy a convenient pickup from Queen Alia International Airport and a safe transfer to Amman or anywhere in Jordan."},
- highlights:{ar:["متابعة مواعيد الهبوط والتأخير","مساعدة في الحقائب والتنقل","متاح 24/7 ذهاباً وإياباً"],
-             en:["Flight arrival and delay monitoring","Luggage assistance and convenient transfers","Available 24/7 for arrivals and departures"]}}
+ desc:{ar:"استمتع باستقبال خاص في مطار الملكة علياء الدولي. سيكون سائقك بانتظارك في قاعة القادمين حاملاً لوحة باسم المسافر، لتبدأ رحلتك بكل راحة.",
+       en:"Enjoy a private meet-and-greet at Queen Alia International Airport. Your driver will be waiting in the arrivals hall holding a sign with the passenger’s name, ensuring a comfortable start to your journey."},
+ highlights:{ar:["سيارات سيدان وميني فان حسب عدد الركاب والحقائب","للحجز: أسماء المسافرين ورقم الرحلة الجوية وعدد الحقائب","استقبال في قاعة القادمين بلوحة باسم المسافر دون تكلفة إضافية","أسعار ثابتة متفق عليها مسبقاً دون رسوم إضافية","سائقون يتحدثون اللغة الإنجليزية","متابعة مواعيد الهبوط والتأخير وخدمة على مدار الساعة","برامج مرنة حسب وقت العميل"],
+             en:["Sedan and minivan options based on passenger and luggage count","Booking requires passenger names, flight number and luggage count","Meet-and-greet in the arrivals hall with a name sign at no extra cost","Fixed, pre-agreed prices with no additional fees","English-speaking drivers","Flight arrival and delay monitoring, available 24/7","Flexible itineraries tailored to your schedule"]}}
 ];
 
+const airportService = PROGRAMS.find(p=>p.id==="airport");
 const $ = id => document.getElementById(id);
 const videoEl = $("programVideo"), muteBtn = $("muteToggle"), selectEl = $("program");
 
@@ -491,7 +524,7 @@ function setActiveProgram(index,syncForm=true){
   toggleFlight();
 }
 
-function toggleFlight(){ $("flightGroup").hidden = selectEl.value!=="airport"; }
+function toggleFlight(){ const airport=selectEl.value==="airport"; for(const [group,field] of [["flightGroup","flight"],["airportNamesGroup","airportNames"],["bagsGroup","bags"]]){ $(group).hidden=!airport; $(field).required=airport; $(field).disabled=!airport; } }
 
 function updateLanguage(){
   document.documentElement.lang=currentLanguage;
@@ -548,6 +581,8 @@ $("bookingForm").addEventListener("submit",event=>{
     ["messageTime",$("time").value],
     ["messagePassengers",$("passengers").value],
     ["messagePickup",$("pickup").value.trim()],
+    ["messageAirportNames",program.id==="airport"?$("airportNames").value.trim():""],
+    ["messageBags",program.id==="airport"?$("bags").value:""],
     ["messageFlight",program.id==="airport"?$("flight").value.trim():""],
     ["messageNotes",$("notes").value.trim()]
   ];
@@ -559,22 +594,17 @@ updateLanguage();
 
 
 const reviews = [["Nicolette Uscocovich", "خدمة رائعة! كان رامي سائقنا، وكان حقاً الأفضل. اصطحبنا إلى العديد من الأماكن المختلفة بسعر ممتاز، وكان لطيفاً ومتعاوناً للغاية طوال رحلتنا. كان يجهز لنا الماء دائماً، وبذل جهداً كبيراً لضمان راحتنا…", "Wonderful service! Rami was our driver and truly the best. He took us to many different places at a great price, and was kind and helpful throughout our trip. He always had water ready for us and made a great effort to ensure our comfort…", "ar", true], ["Soudamini Mohapatra", "هذه مراجعة لرحلتنا في أكتوبر 2025. كنا ننتظرها بفارغ الصبر، ولم نرد تفويتها. قمنا بجولة لمدة أسبوع في الأردن مع هذه الشركة. سارت الأمور على أكمل وجه. رامي شخص لطيف ومهذب وودود للغاية. كانت الجولة أشبه بالسفر مع صديق. أوصي بشدة بهذه الشركة السياحية.", "This is a review of our trip in October 2025. We had been eagerly looking forward to it and did not want to miss it. We toured Jordan for a week with this company. Everything went perfectly. Rami is kind, polite and very friendly. The tour felt like traveling with a friend. I highly recommend this tour company.", "ar", false], ["Mark Royall", "كان لدينا يوم فراغ في عمّان، وكنا بحاجة لزيارة سريعة لمشاهدة معالمها. وجدت شركة جوردان تاكسي تورز وأرسلت رسالة إلى رامي. رتب لنا رحلة رائعة. اصطحبنا في جولة إلى جميع المواقع التي طلبناها، وشرح لنا كل شيء أثناء جولتنا، بما في ذلك جولة سيراً على الأقدام في وسط المدينة. أنصح بشدة بالتواصل معه عبر واتساب لإخباره ببرنامج رحلتكم أو احتياجاتكم من سيارات الأجرة في عمّان.", "We had a free day in Amman and needed a quick sightseeing trip. I found Jordan Taxi Tours and messaged Rami. He arranged a wonderful trip, took us to all the sites we requested and explained everything along the way, including a walking tour downtown. I highly recommend contacting him on WhatsApp with your itinerary or taxi needs in Amman.", "ar", false], ["Elliot Ruddy", "كانت تجربتنا رائعة مع رامي. استطاع بكل لطف ترتيب زيارة إلى جرش لنا في وقت قصير. اصطحبنا في الصباح الباكر لتجنب الحر وانتظرنا أثناء وجودنا في الداخل…", "We had a great experience with Rami. He was very kindly able to accommodate us at short notice to visit Jerash. He picked us up early in the morning to beat the heat and waited for us while we were inside. He has a great understanding of ...", "en", true], ["Sivakumar Ramanathan", "قدمت جوردان تاكسي تورز خدمة جيدة جداً، مع تواصل سريع ومتجاوب عبر واتساب. حجزنا سيارة لرحلة يومية من عمّان لزيارة قلعة عجلون وجرش. كان سائقنا صابر مهذباً ومحترفاً وجعل الرحلة تجربة ممتعة. قدّرنا سلاسة الترتيبات ونوصي بالشركة للمسافرين الآخرين إلى الأردن.", "Jordan Taxi Tours provided very good service, with quick and responsive communication over WhatsApp. We booked a car for a day trip from Amman to visit Ajloun Castle and Jerash.\n\nOur driver, Saber, was courteous, professional, and made the trip a pleasant experience. We appreciated the smooth arrangements and would recommend Jordan Taxi Tours to other travelers visiting Jordan.", "en", false]];
-let reviewIndex=0, reviewPaused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const reviewSection=$('reviews');
 function renderReviews(){
- const ar=currentLanguage==='ar', r=reviews[reviewIndex];
+ const ar=currentLanguage==='ar';
  $('reviewHeading').textContent=ar?'ماذا يقول ضيوفنا؟':'What Our Guests Say';
  $('reviewSub').textContent=ar?'تجارب مختارة من تقييمات زبائننا على Google':'Selected guest experiences from Google reviews';
- $('reviewAvatar').textContent=r[0][0]; $('reviewName').textContent=r[0]; $('reviewCopy').textContent=r[ar?1:2];
- $('reviewNote').textContent=(ar?(r[3]==='ar'?'ترجمة Google الظاهرة في الصورة':'ترجمة عن النص الإنجليزي'):(r[3]==='en'?'Original English text':'Translated from the Arabic screenshot'))+(r[4]?(ar?' · مقتطف':' · Excerpt'):'');
- $('reviewPrev').textContent=ar?'السابق':'Previous'; $('reviewNext').textContent=ar?'التالي':'Next'; $('reviewPause').textContent=reviewPaused?(ar?'تشغيل تلقائي':'Play'):(ar?'إيقاف مؤقت':'Pause'); $('reviewAll').textContent=ar?'عرض التقييمات وإضافة تقييم على Google':'Read or leave a Google review';
- $('reviewDots').replaceChildren(...reviews.map((_,i)=>{const b=document.createElement('button');b.type='button';b.textContent='●';b.setAttribute('aria-label',(ar?'التقييم ':'Review ')+(i+1));b.setAttribute('aria-current',String(i===reviewIndex));b.onclick=()=>{reviewIndex=i;renderReviews();};return b;}));
+ $('reviewAll').textContent=ar?'عرض التقييمات وإضافة تقييم على Google':'Read or leave a Google review';
+ const grid=$('reviewGrid');
+ if(!grid.children.length) reviews.forEach(r=>{const card=document.createElement('article');card.className='review-card';card.innerHTML='<div class="review-person"><span class="review-avatar" aria-hidden="true"></span><div><strong dir="auto"></strong><div class="review-stars" aria-label="5/5">★★★★★</div></div><span class="review-google">Google</span></div><p class="review-copy"></p><p class="review-note"></p>';grid.append(card);});
+ reviews.forEach((r,i)=>{const card=grid.children[i];card.querySelector('.review-avatar').textContent=r[0][0];card.querySelector('strong').textContent=r[0];card.querySelector('.review-copy').textContent=r[ar?1:2];card.querySelector('.review-note').textContent=(ar?(r[3]==='ar'?'ترجمة Google الظاهرة في الصورة':'ترجمة عن النص الإنجليزي'):(r[3]==='en'?'Original English text':'Translated from the Arabic screenshot'))+(r[4]?(ar?' · مقتطف':' · Excerpt'):'');});
 }
-function moveReview(n){reviewIndex=(reviewIndex+n+reviews.length)%reviews.length;renderReviews();}
-$('reviewPrev').onclick=()=>moveReview(-1); $('reviewNext').onclick=()=>moveReview(1); $('reviewPause').onclick=()=>{reviewPaused=!reviewPaused;renderReviews();};
 $('languageToggle').addEventListener('click',renderReviews);
 renderReviews();
-setInterval(()=>{if(!reviewPaused&&!document.hidden&&!reviewSection.matches(':hover')&&!reviewSection.contains(document.activeElement))moveReview(1);},6000);
 
 /* Offers and programs managed from Firestore */
 import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async ({ initializeApp }) => {
@@ -597,11 +627,37 @@ import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async 
     && Array.isArray(p.highlights?.ar) && Array.isArray(p.highlights?.en);
   if (Array.isArray(data.programs) && data.programs.length && data.programs.every(valid)) {
     const currentId = PROGRAMS[activeIndex].id;
-    PROGRAMS.splice(0, PROGRAMS.length, ...data.programs);
+    PROGRAMS.splice(0, PROGRAMS.length, ...data.programs.map(p=>p.id==="airport"?{...p,desc:airportService.desc,highlights:airportService.highlights}:p));
     renderTabsAndSelect();
     setActiveProgram(Math.max(0, PROGRAMS.findIndex(p => p.id === currentId)));
   }
 }).catch(error => console.warn("Site configuration unavailable", error));
 </script>
+
+<script>
+/* Scroll-linked motion, no external animation dependency. */
+(()=>{
+ const root=document.documentElement, pref=matchMedia('(prefers-reduced-motion: reduce)');
+ const progress=document.createElement('div');progress.className='scroll-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
+ const hero=document.querySelector('.hero'), media=document.querySelector('.media');
+ const targets=[...document.querySelectorAll('.perks>div, section.block .title, .show, .steps li, .review-card, .review-controls, .review-links, .book form, footer .cols>div')];
+ targets.forEach((el,i)=>{el.classList.add('scroll-reveal');el.dataset.motionIndex=i;});
+ document.querySelectorAll('.hero-grid>div>*').forEach((el,i)=>el.style.setProperty('--intro',i));
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));let queued=false;
+ function draw(){queued=false;if(pref.matches)return;const h=window.innerHeight||1, y=window.scrollY, max=root.scrollHeight-h;
+ progress.style.transform=`scaleX(${max>0?clamp(y/max):0})`;
+ if(hero){const r=hero.getBoundingClientRect(), travel=clamp(-r.top,0,r.height);hero.style.setProperty('--film-y',`${travel*.075}px`);hero.style.setProperty('--hero-y',`${travel*.035}px`);}
+ const mobile=window.innerWidth<=700;
+ targets.forEach(el=>{const r=el.getBoundingClientRect();const top=r.top-(parseFloat(el.style.getPropertyValue("--reveal-y"))||0);const delay=el.matches(".review-card")?Array.from(el.parentElement.children).indexOf(el)%3*35:0;const p=clamp((h-top-delay)/(Math.min(r.height,h)*.65+100));const e=p*p*(3-2*p);const tilt=el.matches('.show,.review-card,.book form')?(Number(el.dataset.motionIndex)%2?1:-1):0;el.style.setProperty('--reveal-opacity',String(.22+.78*e));el.style.setProperty('--reveal-y',`${(1-e)*(mobile?22:48)}px`);el.style.setProperty('--reveal-angle',`${(1-e)*tilt*(mobile?.5:2)}deg`);});
+ if(media){const r=media.getBoundingClientRect();media.style.setProperty('--media-scale',String(1+.075*clamp((h-r.top)/(h+r.height))));}}
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(draw);}}
+ function sync(){root.classList.toggle('motion-ready',!pref.matches);schedule();}
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.addEventListener('load',schedule);pref.addEventListener('change',sync);
+ if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+ const film=document.querySelector('#heroFilm');if(film){const rate=()=>{film.playbackRate=pref.matches?1:.6;};film.addEventListener('loadedmetadata',rate);pref.addEventListener('change',rate);rate();}
+ sync();
+})();
+</script>
+
 </body>
 </html>
