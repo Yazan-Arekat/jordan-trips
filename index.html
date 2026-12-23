@@ -191,7 +191,7 @@ header{background:rgba(12,16,13,.88);backdrop-filter:blur(18px)}
 @media(prefers-reduced-motion:reduce){.review-grid .review-card:hover{transform:none!important}}
 
 </style>
-</head>
+<style>.admin-bar{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#171d19;color:#e9cc91;padding:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.admin-bar[hidden]{display:none}.admin-bar form{display:flex;flex-wrap:wrap;gap:8px}.admin-edit,.admin-bar button,.admin-dialog button{background:#c6a66a;color:#111;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;font:inherit}.inline-admin{margin:5px;font-size:13px}.admin-dialog{position:fixed;inset:0;margin:auto;width:min(92vw,600px);max-height:85vh;overflow:auto;background:#171d19;color:#fff;border:1px solid #c6a66a;border-radius:12px;padding:22px}.admin-dialog::backdrop{background:#000a}.admin-dialog label{display:block;margin:10px 0}.admin-dialog textarea{display:block;width:100%;background:#252b27;color:white;border:1px solid #777;padding:8px;font:inherit}.admin-dialog button{margin:5px}.admin-bar input{max-width:190px;padding:8px}</style></head>
 <body>
 
 <header>
@@ -531,7 +531,7 @@ function updateLanguage(){
   document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
   document.title=currentLanguage==="ar"?"JORDAN TAXI TOURS | رحلات الأردن الخاصة":"JORDAN TAXI TOURS | Private Tours in Jordan";
   $("languageToggle").textContent=currentLanguage==="ar"?"EN":"عربي";
-  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.innerHTML=t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.dataset.i18n); });
   $("pickup").placeholder=t("pickupPlaceholder");
   $("notes").placeholder=t("notesPlaceholder");
   const chosen=selectEl.value;
@@ -600,38 +600,61 @@ function renderReviews(){
  $('reviewSub').textContent=ar?'تجارب مختارة من تقييمات زبائننا على Google':'Selected guest experiences from Google reviews';
  $('reviewAll').textContent=ar?'عرض التقييمات وإضافة تقييم على Google':'Read or leave a Google review';
  const grid=$('reviewGrid');
+ if(grid.children.length!==reviews.length) grid.replaceChildren();
  if(!grid.children.length) reviews.forEach(r=>{const card=document.createElement('article');card.className='review-card';card.innerHTML='<div class="review-person"><span class="review-avatar" aria-hidden="true"></span><div><strong dir="auto"></strong><div class="review-stars" aria-label="5/5">★★★★★</div></div><span class="review-google">Google</span></div><p class="review-copy"></p><p class="review-note"></p>';grid.append(card);});
- reviews.forEach((r,i)=>{const card=grid.children[i];card.querySelector('.review-avatar').textContent=r[0][0];card.querySelector('strong').textContent=r[0];card.querySelector('.review-copy').textContent=r[ar?1:2];card.querySelector('.review-note').textContent=(ar?(r[3]==='ar'?'ترجمة Google الظاهرة في الصورة':'ترجمة عن النص الإنجليزي'):(r[3]==='en'?'Original English text':'Translated from the Arabic screenshot'))+(r[4]?(ar?' · مقتطف':' · Excerpt'):'');});
+ reviews.forEach((r,i)=>{const card=grid.children[i];card.querySelector('.review-avatar').textContent=r[0][0]||"?";card.querySelector('strong').textContent=r[0];card.querySelector('.review-copy').textContent=r[ar?1:2];card.querySelector('.review-note').textContent=(ar?(r[3]==='ar'?'ترجمة Google الظاهرة في الصورة':'ترجمة عن النص الإنجليزي'):(r[3]==='en'?'Original English text':'Translated from the Arabic screenshot'))+(r[4]?(ar?' · مقتطف':' · Excerpt'):'');});
 }
 $('languageToggle').addEventListener('click',renderReviews);
 renderReviews();
 
-/* Offers and programs managed from Firestore */
-import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async ({ initializeApp }) => {
-  const { getFirestore, doc, getDoc } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
-  const app = initializeApp({
-    apiKey: "AIzaSyDTLfYDPQJBJaOs04vwh-hB0e_H8KSs-ow",
-    authDomain: "jordan-taxi-d887e.firebaseapp.com",
-    projectId: "jordan-taxi-d887e",
-    storageBucket: "jordan-taxi-d887e.firebasestorage.app",
-    messagingSenderId: "140225806463",
-    appId: "1:140225806463:web:7c11db67ec34cf988e3f4a"
-  });
-  const snap = await getDoc(doc(getFirestore(app), "siteConfig", "main"));
-  if (!snap.exists()) return;
-  const data = snap.data();
-  latestOfferBanner = data.offerBanner || null;
-  applyOfferBanner();
-
-  const valid = p => p && p.id && ["tab","title","duration","desc"].every(k => p[k]?.ar && p[k]?.en)
-    && Array.isArray(p.highlights?.ar) && Array.isArray(p.highlights?.en);
-  if (Array.isArray(data.programs) && data.programs.length && data.programs.every(valid)) {
-    const currentId = PROGRAMS[activeIndex].id;
-    PROGRAMS.splice(0, PROGRAMS.length, ...data.programs.map(p=>p.id==="airport"?{...p,desc:airportService.desc,highlights:airportService.highlights}:p));
-    renderTabsAndSelect();
-    setActiveProgram(Math.max(0, PROGRAMS.findIndex(p => p.id === currentId)));
-  }
-}).catch(error => console.warn("Site configuration unavailable", error));
+/* Inline administrator editing */
+const adminUID="iNqRCgfzgSPRgeITw5e5L0248qU2";
+const adminMode=new URLSearchParams(location.search).get('admin')==='1';
+let isAdmin=false, ready=false, saveConfig;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const defaults=clone({translations,programs:PROGRAMS,reviews,offerBanner:{ar:'',en:''},heroVideo:film.src});
+let config=clone(defaults);
+const adminBar=document.createElement('div');adminBar.className='admin-bar';adminBar.hidden=true;document.body.append(adminBar);
+function adminButton(label,fn){const b=document.createElement('button');b.type='button';b.className='admin-edit';b.textContent=label;b.addEventListener('click',fn);return b;}
+function applyConfig(data){
+ config={...clone(defaults),...data};
+ for(const lang of ['ar','en']) Object.assign(translations[lang],defaults.translations[lang],config.translations?.[lang]||{});
+ const id=PROGRAMS[activeIndex]?.id;
+ if(Array.isArray(config.programs)&&config.programs.length) PROGRAMS.splice(0,PROGRAMS.length,...clone(config.programs));
+ activeIndex=Math.max(0,PROGRAMS.findIndex(p=>p.id===id));
+ if(Array.isArray(config.reviews)) reviews.splice(0,reviews.length,...clone(config.reviews));
+ latestOfferBanner=config.offerBanner; if(config.heroVideo&&film.src!==config.heroVideo){film.src=config.heroVideo;film.load();if(!reducedMotion.matches)film.play().catch(()=>{});}
+ updateLanguage();renderReviews();decorate();
+}
+const editor=document.createElement('dialog');editor.className='admin-dialog';document.body.append(editor);
+function edit(title,fields,commit,remove){
+ if(!isAdmin||!ready)return;
+ editor.replaceChildren();const form=document.createElement('form');const h=document.createElement('h2');h.textContent=title;form.append(h);const inputs={};
+ for(const [key,label,value] of fields){const l=document.createElement('label');l.textContent=label;const input=document.createElement('textarea');input.value=value??'';input.rows=String(value||'').length>100?5:2;l.append(input);form.append(l);inputs[key]=input;}
+ const status=document.createElement('p');const save=document.createElement('button');save.type='submit';save.textContent='حفظ التعديل';form.append(save,adminButton('إلغاء',()=>editor.close()));
+ async function persist(next){save.disabled=true;try{await saveConfig(next);editor.close();}catch(e){status.textContent='تعذر الحفظ: '+e.message;}finally{save.disabled=false;}}
+ if(remove)form.append(adminButton('حذف',()=>{if(confirm('تأكيد الحذف؟'))persist(remove(clone(config)));}));form.append(status);
+ form.onsubmit=e=>{e.preventDefault();try{persist(commit(clone(config),Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]))));}catch(err){status.textContent=err.message;}};editor.append(form);editor.showModal();
+}
+function programEdit(index){const p=PROGRAMS[index]||{tab:{},title:{},duration:{},desc:{},highlights:{ar:[],en:[]},video:''};const fields=[];for(const k of ['tab','title','duration','desc','highlights'])for(const l of ['ar','en'])fields.push([k+l,k+' / '+l,Array.isArray(p[k][l])?p[k][l].join('\n'):p[k][l]]);fields.push(['video','رابط الفيديو',p.video]);edit('تعديل البرنامج',fields,(c,v)=>{const q={id:p.id||crypto.randomUUID(),video:v.video};for(const k of ['tab','title','duration','desc','highlights']){q[k]={};for(const l of ['ar','en']){if(k!=='highlights'&&!v[k+l])throw Error('أكمل الحقول باللغتين');q[k][l]=k==='highlights'?v[k+l].split('\n').filter(Boolean):v[k+l];}}if(index<0)c.programs.push(q);else c.programs[index]=q;return c;},index>=0&&p.id!=='airport'&&PROGRAMS.length>1?c=>{c.programs.splice(index,1);return c;}:null);}
+function reviewEdit(i){const r=reviews[i]||['','','','en',false];edit('تقييم حقيقي من Google',[['name','الاسم',r[0]],['ar','العربية',r[1]],['en','English',r[2]],['source','لغة النص الأصلي ar/en',r[3]],['excerpt','مقتطف؟ true/false',String(r[4])]],(c,v)=>{if(!v.name||!v.ar||!v.en)throw Error('أكمل الحقول');const row=[v.name,v.ar,v.en,v.source==='ar'?'ar':'en',v.excerpt==='true'];if(i<0)c.reviews.push(row);else c.reviews[i]=row;return c;},i>=0?c=>{c.reviews.splice(i,1);return c;}:null);}
+function decorate(){document.querySelectorAll('.inline-admin').forEach(x=>x.remove());if(!isAdmin||!ready)return;
+ function attach(el,label,fn){if(!el)return;const b=adminButton(label,fn);b.classList.add('inline-admin');el.insertAdjacentElement('afterend',b);}
+ document.querySelectorAll('h1[data-i18n],h2[data-i18n],h3[data-i18n],h4[data-i18n],p[data-i18n],strong[data-i18n],span[data-i18n],.hero-note[data-i18n]').forEach(el=>{const k=el.dataset.i18n;attach(el,'✎',()=>edit('تعديل النص',[['ar','العربية',translations.ar[k]],['en','English',translations.en[k]]],(c,v)=>{for(const l of ['ar','en'])c.translations[l][k]=v[l];return c;}));});
+ attach($('programTitle'),'✎ تعديل الرحلة',()=>programEdit(activeIndex));attach($('programTabs'),'+ إضافة رحلة',()=>programEdit(-1));attach($('programTabs'),'✎ العرض',()=>edit('العروض',[['ar','العربية',config.offerBanner?.ar],['en','English',config.offerBanner?.en]],(c,v)=>{c.offerBanner=v;return c;}));
+ attach($('reviewGrid'),'+ إضافة تقييم',()=>reviewEdit(-1));document.querySelectorAll('.review-card').forEach((el,i)=>{const b=adminButton('✎ تعديل',()=>reviewEdit(i));b.classList.add('inline-admin');el.append(b);});
+ attach($('filmToggle'),'✎ فيديو الواجهة',()=>edit('الفيديو',[['url','رابط الفيديو',config.heroVideo]],(c,v)=>{if(!/^https:\/\//i.test(v.url))throw Error('استخدم رابط HTTPS');c.heroVideo=v.url;return c;}));
+}
+import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async ({initializeApp})=>{
+ const {getFirestore,doc,onSnapshot,setDoc}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+ const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+ const app=initializeApp({apiKey:"AIzaSyBI-pkITDaIOQXqVj4hRElPcVXJ_4KUfY4",authDomain:"jordan-taxi-tours.firebaseapp.com",projectId:"jordan-taxi-tours",storageBucket:"jordan-taxi-tours.firebasestorage.app",messagingSenderId:"510283508900",appId:"1:510283508900:web:316a78cb4b5c38d9a9ca31"});
+ const auth=getAuth(app), ref=doc(getFirestore(app),'siteConfig','main');
+ saveConfig=async next=>{if(!isAdmin||auth.currentUser?.uid!==adminUID)throw Error('غير مصرح');await setDoc(ref,next);applyConfig(next);};
+ onSnapshot(ref,snap=>{ready=true;applyConfig(snap.exists()?snap.data():defaults);},e=>{ready=false;decorate();if(adminMode)adminBar.textContent='تعذر قراءة قاعدة البيانات: '+e.message;});
+ onAuthStateChanged(auth,user=>{isAdmin=adminMode&&user?.uid===adminUID;adminBar.hidden=!adminMode;adminBar.replaceChildren();if(adminMode){if(isAdmin){adminBar.append('وضع الأدمن',adminButton('تسجيل الخروج',()=>signOut(auth)));}else{const f=document.createElement('form');const email=document.createElement('input');email.type='email';email.placeholder='البريد الإلكتروني';email.required=true;const pw=document.createElement('input');pw.type='password';pw.placeholder='كلمة المرور';pw.required=true;const b=document.createElement('button');b.textContent='دخول الأدمن';const msg=document.createElement('span');f.append(email,pw,b,msg);f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{const u=await signInWithEmailAndPassword(auth,email.value,pw.value);pw.value='';if(u.user.uid!==adminUID){await signOut(auth);alert('الحساب غير مصرح له');}}catch(err){msg.textContent='تعذر تسجيل الدخول: '+err.code;}finally{b.disabled=false;}};adminBar.append(f);}}decorate();});
+}).catch(e=>{console.warn(e);if(adminMode){adminBar.hidden=false;adminBar.textContent='تعذر الاتصال بـ Firebase: '+e.message;}});
+$('languageToggle').addEventListener('click',decorate);
 </script>
 
 <script>
@@ -640,7 +663,7 @@ import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async 
  const root=document.documentElement, pref=matchMedia('(prefers-reduced-motion: reduce)');
  const progress=document.createElement('div');progress.className='scroll-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
  const hero=document.querySelector('.hero'), media=document.querySelector('.media');
- const targets=[...document.querySelectorAll('.perks>div, section.block .title, .show, .steps li, .review-card, .review-controls, .review-links, .book form, footer .cols>div')];
+ let targets=[...document.querySelectorAll('.perks>div, section.block .title, .show, .steps li, .review-card, .review-controls, .review-links, .book form, footer .cols>div')];
  targets.forEach((el,i)=>{el.classList.add('scroll-reveal');el.dataset.motionIndex=i;});
  document.querySelectorAll('.hero-grid>div>*').forEach((el,i)=>el.style.setProperty('--intro',i));
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));let queued=false;
@@ -648,7 +671,7 @@ import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async 
  progress.style.transform=`scaleX(${max>0?clamp(y/max):0})`;
  if(hero){const r=hero.getBoundingClientRect(), travel=clamp(-r.top,0,r.height);hero.style.setProperty('--film-y',`${travel*.075}px`);hero.style.setProperty('--hero-y',`${travel*.035}px`);}
  const mobile=window.innerWidth<=700;
- targets.forEach(el=>{const r=el.getBoundingClientRect();const top=r.top-(parseFloat(el.style.getPropertyValue("--reveal-y"))||0);const delay=el.matches(".review-card")?Array.from(el.parentElement.children).indexOf(el)%3*35:0;const p=clamp((h-top-delay)/(Math.min(r.height,h)*.65+100));const e=p*p*(3-2*p);const tilt=el.matches('.show,.review-card,.book form')?(Number(el.dataset.motionIndex)%2?1:-1):0;el.style.setProperty('--reveal-opacity',String(.22+.78*e));el.style.setProperty('--reveal-y',`${(1-e)*(mobile?22:48)}px`);el.style.setProperty('--reveal-angle',`${(1-e)*tilt*(mobile?.5:2)}deg`);});
+ targets=targets.filter(el=>el.isConnected);document.querySelectorAll('.review-card:not(.scroll-reveal)').forEach(el=>{el.classList.add('scroll-reveal');el.dataset.motionIndex=targets.length;targets.push(el);});targets.forEach(el=>{const r=el.getBoundingClientRect();const top=r.top-(parseFloat(el.style.getPropertyValue("--reveal-y"))||0);const delay=el.matches(".review-card")?Array.from(el.parentElement.children).indexOf(el)%3*35:0;const p=clamp((h-top-delay)/(Math.min(r.height,h)*.65+100));const e=p*p*(3-2*p);const tilt=el.matches('.show,.review-card,.book form')?(Number(el.dataset.motionIndex)%2?1:-1):0;el.style.setProperty('--reveal-opacity',String(.22+.78*e));el.style.setProperty('--reveal-y',`${(1-e)*(mobile?22:48)}px`);el.style.setProperty('--reveal-angle',`${(1-e)*tilt*(mobile?.5:2)}deg`);});
  if(media){const r=media.getBoundingClientRect();media.style.setProperty('--media-scale',String(1+.075*clamp((h-r.top)/(h+r.height))));}}
  function schedule(){if(!queued){queued=true;requestAnimationFrame(draw);}}
  function sync(){root.classList.toggle('motion-ready',!pref.matches);schedule();}
