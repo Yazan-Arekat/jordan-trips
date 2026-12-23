@@ -53,20 +53,12 @@ nav a:not(.btn):hover{color:var(--sand)}
 
 .hero{position:relative;padding:80px 0 130px;background:linear-gradient(180deg,rgba(16,22,42,.72),rgba(16,22,42,.88)),url('https://images.unsplash.com/photo-1580834341580-8c17a3a630ca?auto=format&fit=crop&w=2000&q=80') center/cover,linear-gradient(180deg,#232a52,#5a3550 70%,#8c4a47)}
 .ridge{position:absolute;inset:auto 0 -1px;width:100%;height:90px;display:block}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:56px;align-items:center}
 .hero h1{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:18px}
 .hero p{max-width:34em;font-size:1.1rem;color:#e3e0e6;margin-bottom:30px}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero-note{margin-top:20px;color:var(--sand);font-weight:600}
 
-/* road sign: the page's signature element */
-.sign{background:#5b3427;border-radius:14px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
-.sign-face{border:2px solid #f4eee4;border-radius:9px;overflow:hidden}
-.sign-head{padding:12px 20px;font-family:var(--display);font-size:1.15rem;border-bottom:2px solid #f4eee4}
-.sign button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:none;border:0;border-bottom:1px solid rgba(244,238,228,.25);color:#fff;font-size:1.1rem;font-weight:600;cursor:pointer;text-align:start}
-.sign button:last-child{border-bottom:0}
-.sign button:hover{background:rgba(255,255,255,.1)}
-.sign bdi{font-weight:700;color:var(--sand);white-space:nowrap}
 
 .perks{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);padding-block:34px}
 .perks>div{padding-inline:24px;border-inline-start:1px solid var(--line)}
@@ -149,6 +141,21 @@ footer{background:#0a0f1f;border-top:1px solid var(--line);padding:50px 0 100px}
   form{padding:20px 16px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Cinematic Luxury — responsive visual layer */
+:root{--night:#101310;--night-2:#191e1b;--night-3:#252b26;--line:#41463b;--rose:#c9a46b;--sand:#efd4a2;--sea:#a6c7b7;--text:#f7f1e6;--muted:#bcbfb5}
+body{background:var(--night)}
+header{background:rgba(12,16,13,.88);backdrop-filter:blur(18px)}
+.logo{letter-spacing:1.4px}.logo img{border-color:var(--rose)}
+.btn{border-radius:3px;letter-spacing:.3px;background:var(--rose);color:#141510;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}
+.hero{isolation:isolate;min-height:calc(100svh - 68px);display:grid;align-items:center;padding:100px 0 120px;background:linear-gradient(120deg,#151c17,#55432d);overflow:hidden}
+.hero-film,.hero-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(8,12,10,.76),rgba(8,12,10,.35)),linear-gradient(0deg,#101310 0%,transparent 45%)}
+.hero-grid{grid-template-columns:minmax(0,800px);gap:0}.hero h1{font-size:clamp(2.8rem,7vw,6rem);font-weight:600;line-height:1.18;text-shadow:0 4px 28px #0008}.hero p{color:#f1e8d8}.eyebrow{color:var(--sand);letter-spacing:4px;font-size:.8rem;font-weight:700;margin-bottom:20px}.hero-note{font-size:.9rem}.ridge{display:none}
+.perks{padding-block:38px}.title h2{color:var(--sand)}section.block{padding-block:100px}.show{border-radius:5px;box-shadow:0 24px 70px #0004}.media{background:linear-gradient(145deg,#292f25,#6b5035)}.media .fallback{color:var(--sand);font-size:2rem;padding:20px}.info{padding:42px}.tab.active{border-color:var(--rose)}.route-band{background:linear-gradient(135deg,#191e1b,#23251c)}.steps li::before{border-radius:3px}.book form{border-radius:5px}.fields input,.fields select{border-radius:3px}footer{background:#090d0a}.wa{box-shadow:0 8px 30px #0007}.menu-toggle{display:none}.film-toggle{position:absolute;bottom:30px;inset-inline-start:20px;z-index:2}.hero .wrap{animation:arrive .8s ease both}@keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero{min-height:85svh;padding:70px 0 90px}.info{padding:24px}section.block{padding-block:65px}}
+@media(max-width:700px){.menu-toggle{display:inline-flex}nav{flex-wrap:wrap;justify-content:flex-end}nav.open{position:absolute;top:100%;inset-inline:0;background:var(--night);padding:16px 20px;border-bottom:1px solid var(--line)}nav.open a:not(.btn){display:block;width:100%}.hero h1{font-size:clamp(2.5rem,10vw,4rem)}.eyebrow{letter-spacing:2px}.film-toggle{bottom:12px}.wrap{width:min(1140px,100% - 28px)}}
+@media(prefers-reduced-motion:reduce){.hero .wrap{animation:none}.btn:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -159,7 +166,8 @@ footer{background:#0a0f1f;border-top:1px solid var(--line);padding:50px 0 100px}
       <img src="logo.jpg" alt="" onerror="this.style.display='none'">
       <span>JORDAN TAXI TOURS</span>
     </a>
-    <nav>
+    <nav id="mainNav">
+      <button type="button" class="btn ghost small menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">☰</button>
       <a href="#programs" data-i18n="navPrograms"></a>
       <a href="#route" data-i18n="navRoute"></a>
       <a href="#booking" class="btn small" data-i18n="navBook"></a>
@@ -171,8 +179,12 @@ footer{background:#0a0f1f;border-top:1px solid var(--line);padding:50px 0 100px}
 <main id="top">
 
 <section class="hero">
+  <video class="hero-film" id="heroFilm" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <button type="button" class="btn ghost small film-toggle" id="filmToggle"></button>
   <div class="wrap hero-grid">
     <div>
+      <div class="eyebrow">JORDAN · PRIVATE JOURNEYS</div>
       <h1 data-i18n="heroTitle"></h1>
       <p data-i18n="heroDesc"></p>
       <div class="actions">
@@ -180,15 +192,6 @@ footer{background:#0a0f1f;border-top:1px solid var(--line);padding:50px 0 100px}
         <a href="#programs" class="btn ghost" data-i18n="heroPrograms"></a>
       </div>
       <div class="hero-note" data-i18n="heroNote"></div>
-    </div>
-    <div class="sign">
-      <div class="sign-face">
-        <div class="sign-head" data-i18n="signHead"></div>
-        <button type="button" data-program="airport"><span data-i18n="signAirport"></span><bdi data-km="35"></bdi></button>
-        <button type="button" data-program="dead-sea"><span data-i18n="deadSeaLink"></span><bdi data-km="60"></bdi></button>
-        <button type="button" data-program="petra"><span data-i18n="petraLink"></span><bdi data-km="235"></bdi></button>
-        <button type="button" data-program="petra-wadi-rum"><span data-i18n="signRum"></span><bdi data-km="320"></bdi></button>
-      </div>
     </div>
   </div>
   <svg class="ridge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
@@ -316,11 +319,10 @@ const REPO_RAW = "https://raw.githubusercontent.com/Yazan-Arekat/jordan-trips/ma
 const translations = {
 ar:{
 navPrograms:"البرامج", navRoute:"خط السير", navBook:"احجز الآن",
-heroTitle:"اكتشف الأردن<br>رحلتك تبدأ من هنا",
+heroTitle:"الأردن كما لم تره من قبل",
 heroDesc:"من سحر البترا إلى رمال وادي رم ومياه البحر الميت، استمتع برحلات خاصة ومريحة مع خدمة توصيل واستقبال من عمّان والمطار.",
 heroPrograms:"استعرض البرامج", heroBook:"احجز رحلة خاصة",
 heroNote:"سيارات خاصة، مواعيد دقيقة، خدمة على مدار الساعة",
-signHead:"المسافة من عمّان تقريباً", signAirport:"مطار الملكة علياء", signRum:"وادي رم", km:"كم",
 trust1Title:"استقبال مطار دقيق", trust1Desc:"متابعة مواعيد الرحلات والانتظار عند الوصول",
 trust2Title:"راحة وخصوصية", trust2Desc:"سيارة خاصة مكيفة مخصصة لك ولمرافقيك",
 trust3Title:"توقفات مرنة", trust3Desc:"توقف للتصوير والقهوة حسب رغبتك",
@@ -343,11 +345,10 @@ messagePassengers:"عدد الركاب", messagePickup:"مكان الاستلا�
 },
 en:{
 navPrograms:"Tours", navRoute:"How It Works", navBook:"Book Now",
-heroTitle:"Discover Jordan<br>Your Journey Starts Here",
+heroTitle:"Jordan, Beyond the Ordinary",
 heroDesc:"From the magic of Petra to the sands of Wadi Rum and the Dead Sea, enjoy comfortable private tours and airport transfers from Amman.",
 heroPrograms:"Explore Tours", heroBook:"Book a Private Tour",
 heroNote:"Private cars, punctual service, available 24/7",
-signHead:"Approximate distance from Amman", signAirport:"Queen Alia Airport", signRum:"Wadi Rum", km:"km",
 trust1Title:"Reliable Airport Pickup", trust1Desc:"Flight tracking and pickup coordination upon arrival",
 trust2Title:"Comfort & Privacy", trust2Desc:"A private, air-conditioned vehicle just for you",
 trust3Title:"Flexible Stops", trust3Desc:"Enjoy photo and coffee stops whenever you like",
@@ -420,6 +421,19 @@ let currentLanguage = readLang();
 let activeIndex = 0;
 let latestOfferBanner = null;
 const t = key => translations[currentLanguage][key] || key;
+const film = $("heroFilm"), filmToggle = $("filmToggle");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+if(reducedMotion.matches){videoEl.autoplay=false;videoEl.controls=true;}
+let filmFailed = false;
+function filmLabel(){filmToggle.textContent = currentLanguage === "ar" ? (film.paused ? "تشغيل الفيديو" : "إيقاف الفيديو") : (film.paused ? "Play film" : "Pause film");}
+film.src = REPO_RAW + "WadiRum.mp4";
+film.addEventListener("error",()=>{filmFailed=true;film.hidden=true;film.style.display="none";filmToggle.hidden=true;filmToggle.style.display="none";});
+film.addEventListener("play",filmLabel);film.addEventListener("pause",filmLabel);
+if(!reducedMotion.matches) film.play().catch(filmLabel);
+filmToggle.addEventListener("click",()=>{if(film.paused) film.play().catch(filmLabel);else film.pause();});
+$("menuToggle").addEventListener("click",()=>{const open=$("mainNav").classList.toggle("open");$("menuToggle").setAttribute("aria-expanded",String(open));});
+$("mainNav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("mainNav").classList.remove("open");$("menuToggle").setAttribute("aria-expanded","false");}));
+videoEl.addEventListener("error",()=>{videoEl.hidden=true;muteBtn.hidden=true;$("mediaFallback").hidden=false;$("mediaFallback").textContent=PROGRAMS[activeIndex].title[currentLanguage];});
 
 function applyOfferBanner(){
   const el=$("offerBanner"), text=latestOfferBanner?.[currentLanguage];
@@ -460,10 +474,10 @@ function setActiveProgram(index,syncForm=true){
   const video = prog.id==="airport" && /\/petra\.mp4$/i.test(prog.video||"") ? "" : (prog.video||"");
   videoEl.hidden=muteBtn.hidden=!video;
   $("mediaFallback").hidden=!!video;
-  $("mediaFallback").textContent=prog.id==="airport"?"AMM ✈":"";
+  $("mediaFallback").textContent=prog.id==="airport"?"AMM ✈":prog.title[currentLanguage];
   if((videoEl.getAttribute("src")||"")!==video){
     videoEl.pause();
-    if(video){ videoEl.src=video; videoEl.load(); videoEl.play().catch(()=>{}); }
+    if(video){ videoEl.src=video; videoEl.load(); if(!reducedMotion.matches) videoEl.play().catch(()=>{}); }
     else { videoEl.removeAttribute("src"); videoEl.load(); }
   }
   muteBtn.textContent=videoEl.muted?t("unmute"):t("mute");
@@ -479,7 +493,6 @@ function updateLanguage(){
   document.title=currentLanguage==="ar"?"JORDAN TAXI TOURS | رحلات الأردن الخاصة":"JORDAN TAXI TOURS | Private Tours in Jordan";
   $("languageToggle").textContent=currentLanguage==="ar"?"EN":"عربي";
   document.querySelectorAll("[data-i18n]").forEach(el=>{ el.innerHTML=t(el.dataset.i18n); });
-  document.querySelectorAll("[data-km]").forEach(el=>{ el.dir=document.documentElement.dir; el.textContent=el.dataset.km+" "+t("km"); });
   $("pickup").placeholder=t("pickupPlaceholder");
   $("notes").placeholder=t("notesPlaceholder");
   const chosen=selectEl.value;
@@ -487,6 +500,8 @@ function updateLanguage(){
   setActiveProgram(activeIndex);
   if(chosen){ selectEl.value=chosen; toggleFlight(); }
   applyOfferBanner();
+  filmLabel();
+  $("menuToggle").setAttribute("aria-label",currentLanguage==="ar"?"القائمة":"Menu");
 }
 
 $("languageToggle").addEventListener("click",()=>{
@@ -561,7 +576,7 @@ import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async 
     renderTabsAndSelect();
     setActiveProgram(Math.max(0, PROGRAMS.findIndex(p => p.id === currentId)));
   }
-}).catch(() => {});
+}).catch(error => console.warn("Site configuration unavailable", error));
 </script>
 </body>
 </html>
