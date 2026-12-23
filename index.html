@@ -608,7 +608,7 @@ $('languageToggle').addEventListener('click',renderReviews);
 renderReviews();
 
 /* Inline administrator editing */
-const adminUID="iNqRCgfzgSPRgeITw5e5L0248qU2";
+const adminUIDs=new Set(["iNqRCgfzgSPRgeITw5e5L0248qU2","F7efpcEs4PbAn0vZBeex4yDJDRY2"]);
 const adminMode=new URLSearchParams(location.search).get('admin')==='1';
 let isAdmin=false, ready=false, saveConfig;
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -650,9 +650,9 @@ import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async 
  const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
  const app=initializeApp({apiKey:"AIzaSyBI-pkITDaIOQXqVj4hRElPcVXJ_4KUfY4",authDomain:"jordan-taxi-tours.firebaseapp.com",projectId:"jordan-taxi-tours",storageBucket:"jordan-taxi-tours.firebasestorage.app",messagingSenderId:"510283508900",appId:"1:510283508900:web:316a78cb4b5c38d9a9ca31"});
  const auth=getAuth(app), ref=doc(getFirestore(app),'siteConfig','main');
- saveConfig=async next=>{if(!isAdmin||auth.currentUser?.uid!==adminUID)throw Error('غير مصرح');await setDoc(ref,next);applyConfig(next);};
+ saveConfig=async next=>{if(!isAdmin||!adminUIDs.has(auth.currentUser?.uid))throw Error('غير مصرح');await setDoc(ref,next);applyConfig(next);};
  onSnapshot(ref,snap=>{ready=true;applyConfig(snap.exists()?snap.data():defaults);},e=>{ready=false;decorate();if(adminMode)adminBar.textContent='تعذر قراءة قاعدة البيانات: '+e.message;});
- onAuthStateChanged(auth,user=>{isAdmin=adminMode&&user?.uid===adminUID;adminBar.hidden=!adminMode;adminBar.replaceChildren();if(adminMode){if(isAdmin){adminBar.append('وضع الأدمن',adminButton('تسجيل الخروج',()=>signOut(auth)));}else{const f=document.createElement('form');const email=document.createElement('input');email.type='email';email.placeholder='البريد الإلكتروني';email.required=true;const pw=document.createElement('input');pw.type='password';pw.placeholder='كلمة المرور';pw.required=true;const b=document.createElement('button');b.textContent='دخول الأدمن';const msg=document.createElement('span');f.append(email,pw,b,msg);f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{const u=await signInWithEmailAndPassword(auth,email.value,pw.value);pw.value='';if(u.user.uid!==adminUID){await signOut(auth);alert('الحساب غير مصرح له');}}catch(err){msg.textContent='تعذر تسجيل الدخول: '+err.code;}finally{b.disabled=false;}};adminBar.append(f);}}decorate();});
+ onAuthStateChanged(auth,user=>{isAdmin=adminMode&&adminUIDs.has(user?.uid);adminBar.hidden=!adminMode;adminBar.replaceChildren();if(adminMode){if(isAdmin){adminBar.append('وضع الأدمن',adminButton('تسجيل الخروج',()=>signOut(auth)));}else{const f=document.createElement('form');const email=document.createElement('input');email.type='email';email.placeholder='البريد الإلكتروني';email.required=true;const pw=document.createElement('input');pw.type='password';pw.placeholder='كلمة المرور';pw.required=true;const b=document.createElement('button');b.textContent='دخول الأدمن';const msg=document.createElement('span');f.append(email,pw,b,msg);f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{const u=await signInWithEmailAndPassword(auth,email.value,pw.value);pw.value='';if(!adminUIDs.has(u.user.uid)){await signOut(auth);alert('الحساب غير مصرح له');}}catch(err){msg.textContent='تعذر تسجيل الدخول: '+err.code;}finally{b.disabled=false;}};adminBar.append(f);}}decorate();});
 }).catch(e=>{console.warn(e);if(adminMode){adminBar.hidden=false;adminBar.textContent='تعذر الاتصال بـ Firebase: '+e.message;}});
 $('languageToggle').addEventListener('click',decorate);
 </script>
