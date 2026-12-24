@@ -203,8 +203,9 @@ header{background:rgba(12,16,13,.88);backdrop-filter:blur(18px)}
 
 
 #experience{background:radial-gradient(ellipse at top,#282219,#11110f 70%);color:#eee8dc}.exp-kicker{color:#c8a46a;letter-spacing:2px;font-size:12px;margin-bottom:12px}.exp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.exp-card{padding:24px;border:1px solid #54432b;border-radius:14px;background:#1b1a17;transition:transform .35s,border-color .35s}.exp-card:hover{transform:translateY(-4px);border-color:#c8a46a}.exp-card svg{width:32px;height:32px;color:#d4af71;margin-bottom:10px}.exp-card h3,.exp-choice h3{color:#e6c58b;margin:0 0 8px}.exp-card p,.exp-price p{margin:0;color:inherit}.exp-choice{text-align:center;padding:30px 0}.exp-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:start;max-width:680px;margin:20px auto 0}.exp-options span::before{content:'✓';color:#c8a46a;margin-inline-end:10px}.exp-price{background:#c8a46a;color:#16130e;text-align:center;padding:20px;border-radius:12px}.exp-price strong{font-size:1.2rem}.exp-price p{font-size:.9rem}@media(max-width:760px){.exp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exp-card{padding:16px}}@media(max-width:420px){.exp-grid,.exp-options{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.exp-card{transition:none}.exp-card:hover{transform:none}}
+#hotelJourney{background:#141310;color:#eee8dc}.hotel-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}.hotel-media{border:1px solid #9b7844;border-radius:20px;overflow:hidden;background:#211b13;aspect-ratio:4/3}.hotel-media video{width:100%;height:100%;object-fit:cover;display:block}.hotel-copy h2{color:#e6c58b;font-size:clamp(28px,4vw,48px);line-height:1.3;margin:0 0 16px}.hotel-copy p{color:#d0ccc4;line-height:1.8}.hotel-feature{display:flex;gap:15px;align-items:center;border-top:1px solid #54432b;padding:14px 0}.hotel-feature>span{color:#d4af71;font-size:28px}.hotel-feature h3{color:#e6c58b;margin:0}.hotel-feature p{margin:4px 0}.hotel-copy .btn{margin-top:15px}@media(max-width:760px){.hotel-layout{grid-template-columns:1fr}}
 </style>
-<style>.admin-bar{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#171d19;color:#e9cc91;padding:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.admin-bar[hidden]{display:none}.admin-bar form{display:flex;flex-wrap:wrap;gap:8px}.admin-edit,.admin-bar button,.admin-dialog button{background:#c6a66a;color:#111;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;font:inherit}.inline-admin{margin:5px;font-size:13px}.admin-dialog{position:fixed;inset:0;margin:auto;width:min(92vw,600px);max-height:85vh;overflow:auto;background:#171d19;color:#fff;border:1px solid #c6a66a;border-radius:12px;padding:22px}.admin-dialog::backdrop{background:#000a}.admin-dialog label{display:block;margin:10px 0}.admin-dialog textarea{display:block;width:100%;background:#252b27;color:white;border:1px solid #777;padding:8px;font:inherit}.admin-dialog button{margin:5px}.admin-bar input{max-width:190px;padding:8px}</style></head>
+<style>.admin-bar{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#171d19;color:#e9cc91;padding:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.admin-bar[hidden]{display:none}.admin-bar form{display:flex;flex-wrap:wrap;gap:8px}.admin-edit,.admin-bar button,.admin-dialog button{background:#c6a66a;color:#111;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;font:inherit}.inline-admin{margin:5px;font-size:13px}.admin-dialog{position:fixed;inset:0;margin:auto;width:min(92vw,600px);max-height:85vh;overflow:auto;background:#171d19;color:#fff;border:1px solid #c6a66a;border-radius:12px;padding:22px}.admin-dialog::backdrop{background:#000a}.admin-dialog label{display:block;margin:10px 0}.admin-dialog textarea{display:block;width:100%;background:#252b27;color:white;border:1px solid #777;padding:8px;font:inherit}.admin-dialog button{margin:5px}.admin-bar input{max-width:190px;padding:8px}</style><style>.google-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:18px;margin:18px 0;border:1px solid #80643d;border-radius:14px;background:#191713;color:#e6c58b;text-decoration:none}.google-summary .gs-stars{color:#d4af37;letter-spacing:3px;font-size:22px}.google-summary .gs-score{font-size:26px;font-weight:800}.google-summary .gs-count{color:#eee8dc}.google-summary:hover{border-color:#e6c58b}</style></head>
 <body>
 
 <header>
@@ -300,8 +301,9 @@ header{background:rgba(12,16,13,.88);backdrop-filter:blur(18px)}
   </div>
 </section>
 
+<section id="hotelJourney" class="block"><div class="wrap hotel-layout"><div class="hotel-media"><video id="hotelVideo" muted loop playsinline controls preload="none" aria-label="Wadi Rum travel video"></video></div><div class="hotel-copy"><div class="exp-kicker">YOUR JOURNEY STARTS HERE</div><h2 data-i18n="hotelHeading">رحلتك تبدأ من باب الفندق</h2><p data-i18n="hotelIntro">نستقبلك من المطار بلافتة تحمل اسمك، أو من باب الفندق بالوقت الذي يناسبك. اكتشف الأردن مع سائق خاص يعرف أجمل الطرق والمحطات السياحية.</p><a id="hotelRating" class="google-summary" href="https://maps.app.goo.gl/f62Ma7ssseuFwDjc9" target="_blank" rel="noopener"><span class="gs-stars" aria-hidden="true">★★★★★</span><strong class="gs-score" dir="ltr">5.0 / 5.0</strong><span class="gs-count">252 تقييم على Google</span></a><div class="hotel-feature"><span aria-hidden="true">☆</span><div><h3 data-i18n="hotelT1">تجارب موثوقة</h3><p data-i18n="hotelD1">تقييمات حقيقية من سياح حول العالم.</p></div></div><div class="hotel-feature"><span aria-hidden="true">◇</span><div><h3 data-i18n="hotelT2">سائق خاص وخبرة محلية</h3><p data-i18n="hotelD2">يتحدث الإنجليزية ويعرف تفاصيل المناطق السياحية.</p></div></div><div class="hotel-feature"><span aria-hidden="true">✓</span><div><h3 data-i18n="hotelT3">سعر واضح وثابت</h3><p data-i18n="hotelD3">تعرف السعر من البداية، بدون رسوم مخفية.</p></div></div><a class="btn" href="#booking" data-i18n="hotelCTA">احجز رحلتك الخاصة الآن</a></div></div></section>
 <section id="experience" class="block"><div class="wrap"><div class="title"><div class="exp-kicker">THE JORDAN TAXI TOURS EXPERIENCE</div><h2 data-i18n="expHeading">معك بكل رحلة</h2><p data-i18n="expSub">رحلتك، راحتك، واختياراتك... نهتم بأدق التفاصيل.</p></div><div class="exp-grid"><article class="exp-card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l2-6h14l2 6v7H3z M3 12h18 M7 16h1 M16 16h1"/></svg><h3 data-i18n="expT1">راحة ورفاهية</h3><p data-i18n="expD1">سيارات نظيفة ومكيفة تناسب العائلات والمجموعات.</p></article><article class="exp-card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v9H9l-4 4v-4H4z M12 9h8v9h-3v3l-4-3"/></svg><h3 data-i18n="expT2">سائق محترف</h3><p data-i18n="expD2">يتحدث الإنجليزية ويعرف معالم الأردن وتاريخه.</p></article><article class="exp-card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l20-8-7 16-3-7z"/></svg><h3 data-i18n="expT3">استقبال خاص</h3><p data-i18n="expD3">من المطار أو من باب الفندق.</p></article><article class="exp-card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v9H4z M17 9h3v5h-3 M3 20h16"/></svg><h3 data-i18n="expT4">ضيافة على الطريق</h3><p data-i18n="expD4">مياه باردة وسناكات ومخدات للرقبة.</p></article><article class="exp-card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5l2-3h4l2 3h5v13H3z M15 13a3 3 0 1 0-6 0 3 3 0 0 0 6 0"/></svg><h3 data-i18n="expT5">توقفات مرنة</h3><p data-i18n="expD5">للصور والأكل والاستمتاع بالمناظر.</p></article><article class="exp-card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v13H9l-5 4z M8 9h8 M8 13h5"/></svg><h3 data-i18n="expT6">تواصل مستمر</h3><p data-i18n="expD6">رد سريع عبر واتساب قبل الرحلة وخلالها.</p></article></div><div class="exp-choice"><h3 data-i18n="expChoice">أنت تقرر، ونحن نهتم بالباقي</h3><div class="exp-options"><span data-i18n="expC1">وقت انطلاق الرحلة</span><span data-i18n="expC2">أماكن التوقف بالطريق</span><span data-i18n="expC3">مدة البقاء في كل مكان</span><span data-i18n="expC4">مين يرافقك بالرحلة</span></div></div><div class="exp-price"><strong data-i18n="expPrice">سعر ثابت ومتفق عليه من أول رسالة</strong><p data-i18n="expPriceSub">بدون رسوم مخفية أو مفاجآت</p></div></div></section>
-<section id="reviews" class="block"><div class="wrap"><div class="title"><div class="review-kicker">GOOGLE REVIEWS</div><h2 id="reviewHeading"></h2><p id="reviewSub"></p></div><div class="review-grid" id="reviewGrid"></div><div class="review-links"><a class="btn ghost" id="reviewAll" href="https://maps.app.goo.gl/f62Ma7ssseuFwDjc9" target="_blank" rel="noopener"></a></div></div></section>
+<section id="reviews" class="block"><div class="wrap"><div class="title"><div class="review-kicker">GOOGLE REVIEWS</div><h2 id="reviewHeading"></h2><p id="reviewSub"></p></div><a id="reviewsRating" class="google-summary" href="https://maps.app.goo.gl/f62Ma7ssseuFwDjc9" target="_blank" rel="noopener"><span class="gs-stars" aria-hidden="true">★★★★★</span><strong class="gs-score" dir="ltr">5.0 / 5.0</strong><span class="gs-count">252 تقييم على Google</span></a><div class="review-grid" id="reviewGrid"></div><div class="review-links"><a class="btn ghost" id="reviewAll" href="https://maps.app.goo.gl/f62Ma7ssseuFwDjc9" target="_blank" rel="noopener"></a></div></div></section>
 <section id="booking" class="block">
   <div class="wrap book">
     <div class="title">
@@ -370,6 +372,15 @@ const REPO_RAW = "https://raw.githubusercontent.com/Yazan-Arekat/jordan-trips/ma
 
 const translations = {
 ar:{
+hotelHeading:"رحلتك تبدأ من باب الفندق",
+hotelIntro:"نستقبلك من المطار بلافتة تحمل اسمك، أو من باب الفندق بالوقت الذي يناسبك. اكتشف الأردن مع سائق خاص يعرف أجمل الطرق والمحطات السياحية.",
+hotelT1:"تجارب موثوقة",
+hotelD1:"تقييمات حقيقية من سياح حول العالم.",
+hotelT2:"سائق خاص وخبرة محلية",
+hotelD2:"يتحدث الإنجليزية ويعرف تفاصيل المناطق السياحية.",
+hotelT3:"سعر واضح وثابت",
+hotelD3:"تعرف السعر من البداية، بدون رسوم مخفية.",
+hotelCTA:"احجز رحلتك الخاصة الآن",
 expHeading:"معك بكل رحلة",
 expSub:"رحلتك، راحتك، واختياراتك... نهتم بأدق التفاصيل.",
 expT1:"راحة ورفاهية",
@@ -418,6 +429,15 @@ messageGreeting:"مرحباً، أرغب في حجز رحلة:", messageName:"ا
 messagePassengers:"عدد الركاب", messagePickup:"مكان الاستلام", messageFlight:"رقم الرحلة الجوية", messageNotes:"ملاحظات"
 },
 en:{
+hotelHeading:"Your Journey Starts at Your Hotel",
+hotelIntro:"Meet your driver at the airport with a personalized name sign, or enjoy pickup from your hotel at a time that suits you. Discover Jordan with a private driver who knows its scenic routes and attractions.",
+hotelT1:"Trusted Experiences",
+hotelD1:"Real reviews from travelers around the world.",
+hotelT2:"Private Driver, Local Knowledge",
+hotelD2:"English-speaking drivers who know Jordan’s attractions.",
+hotelT3:"Clear, Fixed Pricing",
+hotelD3:"Know your price upfront, with no hidden fees.",
+hotelCTA:"Book Your Private Tour",
 expHeading:"With You on Every Journey",
 expSub:"Your journey, your comfort, your choices. Every detail matters.",
 expT1:"Comfort & Privacy",
@@ -651,11 +671,13 @@ updateLanguage();
 
 
 const reviews = [["Nicolette Uscocovich", "خدمة رائعة! كان رامي سائقنا، وكان حقاً الأفضل. اصطحبنا إلى العديد من الأماكن المختلفة بسعر ممتاز، وكان لطيفاً ومتعاوناً للغاية طوال رحلتنا. كان يجهز لنا الماء دائماً، وبذل جهداً كبيراً لضمان راحتنا…", "Wonderful service! Rami was our driver and truly the best. He took us to many different places at a great price, and was kind and helpful throughout our trip. He always had water ready for us and made a great effort to ensure our comfort…", "ar", true], ["Soudamini Mohapatra", "هذه مراجعة لرحلتنا في أكتوبر 2025. كنا ننتظرها بفارغ الصبر، ولم نرد تفويتها. قمنا بجولة لمدة أسبوع في الأردن مع هذه الشركة. سارت الأمور على أكمل وجه. رامي شخص لطيف ومهذب وودود للغاية. كانت الجولة أشبه بالسفر مع صديق. أوصي بشدة بهذه الشركة السياحية.", "This is a review of our trip in October 2025. We had been eagerly looking forward to it and did not want to miss it. We toured Jordan for a week with this company. Everything went perfectly. Rami is kind, polite and very friendly. The tour felt like traveling with a friend. I highly recommend this tour company.", "ar", false], ["Mark Royall", "كان لدينا يوم فراغ في عمّان، وكنا بحاجة لزيارة سريعة لمشاهدة معالمها. وجدت شركة جوردان تاكسي تورز وأرسلت رسالة إلى رامي. رتب لنا رحلة رائعة. اصطحبنا في جولة إلى جميع المواقع التي طلبناها، وشرح لنا كل شيء أثناء جولتنا، بما في ذلك جولة سيراً على الأقدام في وسط المدينة. أنصح بشدة بالتواصل معه عبر واتساب لإخباره ببرنامج رحلتكم أو احتياجاتكم من سيارات الأجرة في عمّان.", "We had a free day in Amman and needed a quick sightseeing trip. I found Jordan Taxi Tours and messaged Rami. He arranged a wonderful trip, took us to all the sites we requested and explained everything along the way, including a walking tour downtown. I highly recommend contacting him on WhatsApp with your itinerary or taxi needs in Amman.", "ar", false], ["Elliot Ruddy", "كانت تجربتنا رائعة مع رامي. استطاع بكل لطف ترتيب زيارة إلى جرش لنا في وقت قصير. اصطحبنا في الصباح الباكر لتجنب الحر وانتظرنا أثناء وجودنا في الداخل…", "We had a great experience with Rami. He was very kindly able to accommodate us at short notice to visit Jerash. He picked us up early in the morning to beat the heat and waited for us while we were inside. He has a great understanding of ...", "en", true], ["Sivakumar Ramanathan", "قدمت جوردان تاكسي تورز خدمة جيدة جداً، مع تواصل سريع ومتجاوب عبر واتساب. حجزنا سيارة لرحلة يومية من عمّان لزيارة قلعة عجلون وجرش. كان سائقنا صابر مهذباً ومحترفاً وجعل الرحلة تجربة ممتعة. قدّرنا سلاسة الترتيبات ونوصي بالشركة للمسافرين الآخرين إلى الأردن.", "Jordan Taxi Tours provided very good service, with quick and responsive communication over WhatsApp. We booked a car for a day trip from Amman to visit Ajloun Castle and Jerash.\n\nOur driver, Saber, was courteous, professional, and made the trip a pleasant experience. We appreciated the smooth arrangements and would recommend Jordan Taxi Tours to other travelers visiting Jordan.", "en", false]];
+let googleRating={score:5,count:252};
 function renderReviews(){
  const ar=currentLanguage==='ar';
  $('reviewHeading').textContent=ar?'ماذا يقول ضيوفنا؟':'What Our Guests Say';
  $('reviewSub').textContent=ar?'تجارب مختارة من تقييمات زبائننا على Google':'Selected guest experiences from Google reviews';
  $('reviewAll').textContent=ar?'عرض التقييمات وإضافة تقييم على Google':'Read or leave a Google review';
+ for(const id of ['hotelRating','reviewsRating']){const el=$(id);el.querySelector('.gs-score').textContent=Number(googleRating.score).toFixed(1)+' / 5.0';el.querySelector('.gs-count').textContent=googleRating.count+(ar?' تقييم على Google':' Google reviews');}
  const grid=$('reviewGrid');
  if(grid.children.length!==reviews.length) grid.replaceChildren();
  if(!grid.children.length) reviews.forEach(r=>{const card=document.createElement('article');card.className='review-card';card.innerHTML='<div class="review-person"><span class="review-avatar" aria-hidden="true"></span><div><strong dir="auto"></strong><div class="review-stars" aria-label="5/5">★★★★★</div></div><span class="review-google">Google</span></div><p class="review-copy"></p><p class="review-note"></p>';grid.append(card);});
@@ -669,12 +691,16 @@ const adminUIDs=new Set(["iNqRCgfzgSPRgeITw5e5L0248qU2","F7efpcEs4PbAn0vZBeex4yD
 const adminMode=new URLSearchParams(location.search).get('admin')==='1';
 let isAdmin=false, ready=false, saveConfig;
 const clone=x=>JSON.parse(JSON.stringify(x));
-const defaults=clone({translations,programs:PROGRAMS,reviews,offerBanner:{ar:'',en:''},heroVideo:film.src});
+const hotelVideo=$("hotelVideo"); hotelVideo.src=REPO_RAW+"WadiRum.mp4";
+if(!reducedMotion.matches && "IntersectionObserver" in window){new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)hotelVideo.play().catch(()=>{});else hotelVideo.pause();}},{threshold:0.35}).observe(hotelVideo);}
+const defaults=clone({googleRating,hotelVideo:hotelVideo.src,translations,programs:PROGRAMS,reviews,offerBanner:{ar:'',en:''},heroVideo:film.src});
 let config=clone(defaults);
 const adminBar=document.createElement('div');adminBar.className='admin-bar';adminBar.hidden=true;document.body.append(adminBar);
 function adminButton(label,fn){const b=document.createElement('button');b.type='button';b.className='admin-edit';b.textContent=label;b.addEventListener('click',fn);return b;}
 function applyConfig(data){
  config={...clone(defaults),...data};
+ googleRating={...defaults.googleRating,...config.googleRating};
+ if(config.hotelVideo && hotelVideo.src!==config.hotelVideo){hotelVideo.src=config.hotelVideo;hotelVideo.load();}
  for(const lang of ['ar','en']) Object.assign(translations[lang],defaults.translations[lang],config.translations?.[lang]||{});
  config.translations=clone(translations);
  const id=PROGRAMS[activeIndex]?.id;
@@ -700,7 +726,9 @@ function decorate(){document.querySelectorAll('.inline-admin').forEach(x=>x.remo
  function attach(el,label,fn){if(!el)return;const b=adminButton(label,fn);b.classList.add('inline-admin');el.insertAdjacentElement('afterend',b);}
  document.querySelectorAll('h1[data-i18n],h2[data-i18n],h3[data-i18n],h4[data-i18n],p[data-i18n],strong[data-i18n],span[data-i18n],.hero-note[data-i18n]').forEach(el=>{const k=el.dataset.i18n;attach(el,'✎',()=>edit('تعديل النص',[['ar','العربية',translations.ar[k]],['en','English',translations.en[k]]],(c,v)=>{for(const l of ['ar','en'])c.translations[l][k]=v[l];return c;}));});
  attach($('programTitle'),'✎ تعديل الرحلة',()=>programEdit(activeIndex));attach($('programTabs'),'+ إضافة رحلة',()=>programEdit(-1));attach($('programTabs'),'✎ العرض',()=>edit('العروض',[['ar','العربية',config.offerBanner?.ar],['en','English',config.offerBanner?.en]],(c,v)=>{c.offerBanner=v;return c;}));
+ for(const id of ['hotelRating','reviewsRating'])attach($(id),'✎ تقييم Google',()=>edit('تحديث تقييم Google',[['score','التقييم من 5',googleRating.score],['count','عدد التقييمات',googleRating.count]],(c,v)=>{const score=Number(v.score),count=Number(v.count);if(!v.score||!v.count||!Number.isFinite(score)||score<1||score>5||!Number.isSafeInteger(count)||count<1)throw Error('أدخل تقييماً وعدداً صحيحين');c.googleRating={score,count};return c;}));
  attach($('reviewGrid'),'+ إضافة تقييم',()=>reviewEdit(-1));document.querySelectorAll('.review-card').forEach((el,i)=>{const b=adminButton('✎ تعديل',()=>reviewEdit(i));b.classList.add('inline-admin');el.append(b);});
+ attach($('hotelVideo'),'✎ فيديو القسم',()=>edit('الفيديو',[['url','رابط الفيديو',config.hotelVideo]],(c,v)=>{if(!/^https:\/\//i.test(v.url))throw Error('استخدم رابط HTTPS');c.hotelVideo=v.url;return c;}));
  attach($('filmToggle'),'✎ فيديو الواجهة',()=>edit('الفيديو',[['url','رابط الفيديو',config.heroVideo]],(c,v)=>{if(!/^https:\/\//i.test(v.url))throw Error('استخدم رابط HTTPS');c.heroVideo=v.url;return c;}));
 }
 import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async ({initializeApp})=>{
@@ -721,7 +749,7 @@ $('languageToggle').addEventListener('click',decorate);
  const root=document.documentElement, pref=matchMedia('(prefers-reduced-motion: reduce)');
  const progress=document.createElement('div');progress.className='scroll-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
  const hero=document.querySelector('.hero'), media=document.querySelector('.media');
- let targets=[...document.querySelectorAll('.exp-card, .exp-choice, .exp-price, .perks>div, section.block .title, .show, .steps li, .review-card, .review-controls, .review-links, .book form, footer .cols>div')];
+ let targets=[...document.querySelectorAll('.hotel-media, .hotel-copy, .exp-card, .exp-choice, .exp-price, .perks>div, section.block .title, .show, .steps li, .review-card, .review-controls, .review-links, .book form, footer .cols>div')];
  targets.forEach((el,i)=>{el.classList.add('scroll-reveal');el.dataset.motionIndex=i;});
  document.querySelectorAll('.hero-grid>div>*').forEach((el,i)=>el.style.setProperty('--intro',i));
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));let queued=false;
