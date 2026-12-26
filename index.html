@@ -764,13 +764,26 @@ function decorate(){document.querySelectorAll('.inline-admin').forEach(x=>x.remo
  attach($('hotelVideo'),'✎ فيديو القسم',()=>edit('الفيديو',[['url','رابط الفيديو',config.hotelVideo]],(c,v)=>{if(!/^https:\/\//i.test(v.url))throw Error('استخدم رابط HTTPS');c.hotelVideo=v.url;return c;}));
  attach($('filmToggle'),'✎ فيديو الواجهة',()=>edit('الفيديو',[['url','رابط الفيديو',config.heroVideo]],(c,v)=>{if(!/^https:\/\//i.test(v.url))throw Error('استخدم رابط HTTPS');c.heroVideo=v.url;return c;}));
 }
+// Firestore does not support arrays directly inside arrays. Encode those as maps.
+function encodeFirestore(value, inArray=false){
+ if(Array.isArray(value)){const items=value.map(v=>encodeFirestore(v,true));return inArray?{__jttArray:items}:items;}
+ if(value!==null&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,encodeFirestore(v,false)]));
+ return value;
+}
+function decodeFirestore(value){
+ if(Array.isArray(value))return value.map(decodeFirestore);
+ if(value!==null&&typeof value==='object'){
+ if(Object.keys(value).length===1&&Array.isArray(value.__jttArray))return value.__jttArray.map(decodeFirestore);
+ return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,decodeFirestore(v)]));}
+ return value;
+}
 import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async ({initializeApp})=>{
  const {getFirestore,doc,onSnapshot,setDoc}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
  const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
  const app=initializeApp({apiKey:"AIzaSyBI-pkITDaIOQXqVj4hRElPcVXJ_4KUfY4",authDomain:"jordan-taxi-tours.firebaseapp.com",projectId:"jordan-taxi-tours",storageBucket:"jordan-taxi-tours.firebasestorage.app",messagingSenderId:"510283508900",appId:"1:510283508900:web:316a78cb4b5c38d9a9ca31"});
  const auth=getAuth(app), ref=doc(getFirestore(app),'siteConfig','main');
- saveConfig=async next=>{if(!isAdmin||!adminUIDs.has(auth.currentUser?.uid))throw Error('غير مصرح');await setDoc(ref,next);applyConfig(next);};
- onSnapshot(ref,snap=>{ready=true;applyConfig(snap.exists()?snap.data():defaults);},e=>{ready=false;decorate();if(adminMode)adminBar.textContent='تعذر قراءة قاعدة البيانات: '+e.message;});
+ saveConfig=async next=>{if(!isAdmin||!adminUIDs.has(auth.currentUser?.uid))throw Error('غير مصرح');await setDoc(ref,encodeFirestore(next));applyConfig(next);};
+ onSnapshot(ref,snap=>{ready=true;applyConfig(snap.exists()?decodeFirestore(snap.data()):defaults);},e=>{ready=false;decorate();if(adminMode)adminBar.textContent='تعذر قراءة قاعدة البيانات: '+e.message;});
  onAuthStateChanged(auth,user=>{isAdmin=adminMode&&adminUIDs.has(user?.uid);adminBar.hidden=!adminMode;adminBar.replaceChildren();if(adminMode){if(isAdmin){adminBar.append('وضع الأدمن',adminButton('تسجيل الخروج',()=>signOut(auth)));}else{const f=document.createElement('form');const email=document.createElement('input');email.type='email';email.placeholder='البريد الإلكتروني';email.required=true;const pw=document.createElement('input');pw.type='password';pw.placeholder='كلمة المرور';pw.required=true;const b=document.createElement('button');b.textContent='دخول الأدمن';const msg=document.createElement('span');f.append(email,pw,b,msg);f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{const u=await signInWithEmailAndPassword(auth,email.value,pw.value);pw.value='';if(!adminUIDs.has(u.user.uid)){await signOut(auth);alert('الحساب غير مصرح له');}}catch(err){msg.textContent='تعذر تسجيل الدخول: '+err.code;}finally{b.disabled=false;}};adminBar.append(f);}}decorate();});
 }).catch(e=>{console.warn(e);if(adminMode){adminBar.hidden=false;adminBar.textContent='تعذر الاتصال بـ Firebase: '+e.message;}});
 $('languageToggle').addEventListener('click',()=>{renderDestinations();decorate();});
