@@ -1,4 +1,6 @@
 "use strict";
+const siteRoot=new URL("./",document.currentScript.src);
+function localMedia(url){if(typeof url!=="string")return url;const prefix="https://jordantaxitours.netlify.app/";if(url.startsWith(prefix+"images/"))return new URL(url.slice(prefix.length),siteRoot).href;if(url.startsWith("/images/"))return new URL(url.slice(1),siteRoot).href;return url;}
 const original=JSON.parse(document.getElementById("destinationData").textContent);
 let places=original;
 const lang=document.documentElement.lang==="ar"?"ar":"en";
@@ -17,7 +19,7 @@ function normalizePlan(input,available=original){
 function bookingReady(days){return days.length>0&&days.every(day=>day.ids.length>0);}
 function bookingURL(days){
  if(!bookingReady(days))return null;
- return "/?"+new URLSearchParams({lang,tour:"custom",plan:JSON.stringify(days)})+"#booking";
+ return new URL("?"+new URLSearchParams({lang,tour:"custom",plan:JSON.stringify(days)})+"#booking",siteRoot).href;
 }
 function loadPlan(){try{return normalizePlan(JSON.parse(sessionStorage.getItem("jtt-planner-v1")||"null"))||[makeDay(0),makeDay(1),makeDay(2)];}catch(_){return [makeDay(0),makeDay(1),makeDay(2)];}}
 let plan=loadPlan();
@@ -89,7 +91,7 @@ function applyDestinations(remote){
  for(const d of places){
   const card=document.querySelector('[data-place="'+d.id+'"]');if(!card)continue;
   card.querySelector("h4").textContent=d[lang];card.querySelector("p").textContent=d[ar?"descAr":"descEn"];
-  const img=card.querySelector("img");img.alt=d[lang];img.src=d.images[0];
+  const img=card.querySelector("img");img.alt=d[lang];img.src=localMedia(d.images[0]);
  }
  renderDays();
 }
