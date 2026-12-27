@@ -17,6 +17,7 @@
 <link rel="alternate" hreflang="es" href="https://jordantaxitours.com/es/">
 <link rel="alternate" hreflang="tr" href="https://jordantaxitours.com/tr/">
 <link rel="alternate" hreflang="ru" href="https://jordantaxitours.com/ru/">
+<link rel="alternate" hreflang="hi" href="https://jordantaxitours.com/hi/">
 <link rel="alternate" hreflang="x-default" href="https://jordantaxitours.com/">
 
 <meta name="robots" content="index, follow">
@@ -240,7 +241,7 @@ body:has(.admin-bar:not([hidden])) .wa{bottom:100px}
       <a href="#route" data-i18n="navRoute">Come funziona</a>
       <a href="#reviews" data-i18n="navReviews">Recensioni</a>
       <a href="#booking" class="btn small" data-i18n="navBook">Prenota ora</a>
-      <button type="button" class="btn ghost small" hidden style="display:none" id="languageToggle" aria-label="Switch language">EN</button><select id="jttLanguage" aria-label="Language" style="background:#171613;color:#e7c890;border:1px solid #9e8050;border-radius:6px;padding:9px;max-width:130px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="ru">Русский</option></select>
+      <button type="button" class="btn ghost small" hidden style="display:none" id="languageToggle" aria-label="Switch language">EN</button><select id="jttLanguage" aria-label="Language" style="background:#171613;color:#e7c890;border:1px solid #9e8050;border-radius:6px;padding:9px;max-width:130px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select>
     </nav>
   </div>
 </header>
@@ -652,7 +653,7 @@ function setActiveProgram(index,syncForm=true){
 
 function toggleFlight(){ const airport=selectEl.value==="airport",custom=selectEl.value==="custom"; for(const [group,field,show] of [["flightGroup","flight",airport],["airportNamesGroup","airportNames",airport],["dropoffGroup","dropoff",airport],["customGroup","customDetails",custom]]){ $(group).hidden=!show; $(field).required=show; $(field).disabled=!show; } if(smartReady)updateFleetFit(); }
 
-const seoDescriptions = Object.freeze({"en": "Explore Jordan with private English-speaking drivers, airport transfers, comfortable vehicles, and customized tours to Petra, Wadi Rum and the Dead Sea.", "ar": "اكتشف الأردن مع سائقين خاصين يتحدثون الإنجليزية، واستقبال المطار، وسيارات مريحة، ورحلات مصممة حسب طلبك إلى البترا ووادي رم والبحر الميت.", "de": "Entdecken Sie Jordanien mit englischsprachigen Privatfahrern, Flughafentransfers, komfortablen Fahrzeugen und individuellen Touren nach Petra, Wadi Rum und zum Toten Meer.", "fr": "Découvrez la Jordanie avec des chauffeurs privés anglophones, des transferts aéroport, des véhicules confortables et des circuits sur mesure à Pétra, au Wadi Rum et à la mer Morte.", "it": "Scopri la Giordania con autisti privati anglofoni, transfer aeroportuali, veicoli confortevoli e tour su misura a Petra, Wadi Rum e al Mar Morto.", "es": "Descubre Jordania con conductores privados de habla inglesa, traslados al aeropuerto, vehículos cómodos y tours a medida a Petra, Wadi Rum y el mar Muerto.", "tr": "Ürdün’ü İngilizce konuşan özel şoförler, havalimanı transferleri, konforlu araçlar ve Petra, Vadi Rum ile Ölü Deniz’e özel turlarla keşfedin.", "ru": "Откройте Иорданию с личными англоговорящими водителями, трансферами из аэропорта, комфортными авто и индивидуальными турами в Петру, Вади-Рам и к Мёртвому морю."});
+const seoDescriptions = Object.freeze({"en": "Explore Jordan with private English-speaking drivers, airport transfers, comfortable vehicles, and customized tours to Petra, Wadi Rum and the Dead Sea.", "ar": "اكتشف الأردن مع سائقين خاصين يتحدثون الإنجليزية، واستقبال المطار، وسيارات مريحة، ورحلات مصممة حسب طلبك إلى البترا ووادي رم والبحر الميت.", "de": "Entdecken Sie Jordanien mit englischsprachigen Privatfahrern, Flughafentransfers, komfortablen Fahrzeugen und individuellen Touren nach Petra, Wadi Rum und zum Toten Meer.", "fr": "Découvrez la Jordanie avec des chauffeurs privés anglophones, des transferts aéroport, des véhicules confortables et des circuits sur mesure à Pétra, au Wadi Rum et à la mer Morte.", "it": "Scopri la Giordania con autisti privati anglofoni, transfer aeroportuali, veicoli confortevoli e tour su misura a Petra, Wadi Rum e al Mar Morto.", "es": "Descubre Jordania con conductores privados de habla inglesa, traslados al aeropuerto, vehículos cómodos y tours a medida a Petra, Wadi Rum y el mar Muerto.", "tr": "Ürdün’ü İngilizce konuşan özel şoförler, havalimanı transferleri, konforlu araçlar ve Petra, Vadi Rum ile Ölü Deniz’e özel turlarla keşfedin.", "ru": "Откройте Иорданию с личными англоговорящими водителями, трансферами из аэропорта, комфортными авто и индивидуальными турами в Петру, Вади-Рам и к Мёртвому морю.", "hi": "अंग्रेज़ी बोलने वाले निजी ड्राइवरों, हवाई अड्डा ट्रांसफर, आरामदायक वाहनों और पेट्रा, वादी रम व मृत सागर की अनुकूलित यात्राओं के साथ जॉर्डन की खोज करें।"});
 function updateSeoDescription(){
   const description=seoDescriptions[uiLocale]||seoDescriptions.en;
   for(const selector of ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]']){const tag=document.querySelector(selector);if(tag)tag.content=description;}
@@ -667,7 +668,7 @@ function updateLanguage(){
   document.title=window.JTT_DICT[uiLocale]?"Jordan Taxi Tours | "+L("heroTitle"):currentLanguage==="ar"?"Jordan Taxi Tours | رحلات الأردن الخاصة واستقبال المطار":"Jordan Taxi Tours | Private Tours & Airport Transfers";
   $("languageToggle").textContent=currentLanguage==="ar"?"EN":"عربي";
   document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.dataset.i18n); });
-  document.querySelectorAll("#tourPageLinks [data-ar]").forEach(el=>{el.textContent=el.dataset[currentLanguage];if(el.dataset.tourPage)el.href=(currentLanguage==="ar"?"./ar/":"./")+el.dataset.tourPage+"/";});
+  document.querySelectorAll("#tourPageLinks [data-ar]").forEach(el=>{el.textContent=L(el.dataset[currentLanguage]);if(el.dataset.tourPage)el.href=localizedPath(el.dataset.tourPage);});
   document.querySelectorAll("[data-discover-link]").forEach(el=>{el.href=localizedPath("discover",el.hasAttribute("data-planner")?"#planner":"");});
   if(importedPlanReady)updateImportedPlan();
   $("pickup").placeholder=t("pickupPlaceholder");
