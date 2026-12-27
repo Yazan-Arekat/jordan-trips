@@ -1,6 +1,6 @@
 "use strict";
 const siteRoot=new URL("./",document.currentScript.src);
-function localMedia(url){if(typeof url!=="string")return url;const prefix="https://jordantaxitours.netlify.app/";if(url.startsWith(prefix+"images/"))return new URL(url.slice(prefix.length),siteRoot).href;if(url.startsWith("/images/"))return new URL(url.slice(1),siteRoot).href;return url;}
+function localMedia(url){if(typeof url!=="string")return url;for(const prefix of ["https://jordantaxitours.com/","https://jordantaxitours.netlify.app/"])if(url.startsWith(prefix+"images/"))return new URL(url.slice(prefix.length),siteRoot).href;if(url.startsWith("/images/"))return new URL(url.slice(1),siteRoot).href;return url;}
 const original=JSON.parse(document.getElementById("destinationData").textContent);
 let places=original;
 const lang=document.documentElement.lang;
