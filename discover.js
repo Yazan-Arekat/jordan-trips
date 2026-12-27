@@ -34,6 +34,7 @@ function refreshSummary(){
  const ready=bookingReady(plan);$("continueBooking").disabled=!ready;
  $("planStatus").textContent=ready?tr("Your itinerary is ready. Add your travel date and passenger details on the next step.","برنامجك جاهز. أضف تاريخ الرحلة وبيانات الركاب في الخطوة التالية."):tr("Choose at least one destination for every day.","اختر وجهة واحدة على الأقل لكل يوم.");
  save();
+ if(typeof window.JTT_MAP_REFRESH==="function"){try{window.JTT_MAP_REFRESH();}catch(e){console.warn("Trip map update failed",e);}}
 }
 function renderDay(i){
  const day=plan[i], card=el("article",undefined,"day-card");card.id="day-"+(i+1);
@@ -96,6 +97,7 @@ function applyDestinations(remote){
  renderDays();
 }
 function decodeFirestore(v){if(Array.isArray(v))return v.map(decodeFirestore);if(v!==null&&typeof v==="object"){if(Object.keys(v).length===1&&Array.isArray(v.__jttArray))return v.__jttArray.map(decodeFirestore);return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,decodeFirestore(x)]));}return v;}
+window.JTT_MAP_API=Object.freeze({getPlan:()=>plan,getPlaces:()=>places,getRegions:()=>regions,addDestination});
 renderDays();
 document.querySelectorAll("[data-category]").forEach(button=>button.addEventListener("click",()=>{
  const category=button.dataset.category;
