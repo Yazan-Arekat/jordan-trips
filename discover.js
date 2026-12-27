@@ -5,10 +5,10 @@ const original=JSON.parse(document.getElementById("destinationData").textContent
 let places=original;
 const lang=document.documentElement.lang;
 const ar=lang==="ar", tr=(en,a)=>ar?a:(window.JTT_DICT?.[lang]?.[en]||en);
-const regions={north:tr("Northern Jordan","شمال الأردن"),central:tr("Central Jordan","وسط الأردن"),south:tr("Southern Jordan","جنوب الأردن")};
-const defaultRegions=["north","central","south"];
+const regions={north:tr("Northern Jordan","شمال الأردن"),central:tr("Central Jordan","وسط الأردن"),south:tr("Southern Jordan","جنوب الأردن"),east:tr("Eastern Jordan","شرق الأردن")};
+const defaultRegions=["north","central","south","east"];
 const $=id=>document.getElementById(id);
-function makeDay(i){return {region:defaultRegions[Math.min(i,2)],ids:[]};}
+function makeDay(i){return {region:defaultRegions[Math.min(i,defaultRegions.length-1)],ids:[]};}
 function normalizePlan(input,available=original){
  if(!Array.isArray(input)||input.length<1||input.length>14)return null;
  return input.map((day,i)=>{
@@ -97,6 +97,14 @@ function applyDestinations(remote){
 }
 function decodeFirestore(v){if(Array.isArray(v))return v.map(decodeFirestore);if(v!==null&&typeof v==="object"){if(Object.keys(v).length===1&&Array.isArray(v.__jttArray))return v.__jttArray.map(decodeFirestore);return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,decodeFirestore(x)]));}return v;}
 renderDays();
+document.querySelectorAll("[data-category]").forEach(button=>button.addEventListener("click",()=>{
+ const category=button.dataset.category;
+ document.querySelectorAll("[data-category]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+ document.querySelectorAll("#catalog .place").forEach(card=>card.hidden=category!=="all"&&!card.dataset.categories.split(" ").includes(category));
+ document.querySelectorAll("#catalog .region").forEach(section=>section.hidden=!section.querySelector(".place:not([hidden])"));
+}));
+const initialPlace=new URLSearchParams(location.search).get("add");
+if(initialPlace&&original.some(d=>d.id===initialPlace)){addDestination(initialPlace);}
 // Read the same public destination configuration as the existing website. No write or admin authorization is performed here.
 import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async ({initializeApp})=>{
  const {getFirestore,doc,getDoc}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
