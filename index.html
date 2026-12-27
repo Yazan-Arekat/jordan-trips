@@ -231,7 +231,7 @@ body:has(.admin-bar:not([hidden])) .wa{bottom:100px}
       <a href="#route" data-i18n="navRoute">خط السير</a>
       <a href="#reviews" data-i18n="navReviews">التقييمات</a>
       <a href="#booking" class="btn small" data-i18n="navBook">احجز الآن</a>
-      <button type="button" class="btn ghost small" id="languageToggle" aria-label="Switch language">EN</button>
+      <button type="button" class="btn ghost small" hidden style="display:none" id="languageToggle" aria-label="Switch language">EN</button><select id="jttLanguage" aria-label="Language" style="background:#171613;color:#e7c890;border:1px solid #9e8050;border-radius:6px;padding:9px;max-width:130px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="ru">Русский</option></select>
     </nav>
   </div>
 </header>
@@ -388,9 +388,10 @@ body:has(.admin-bar:not([hidden])) .wa{bottom:100px}
 
 <a href="https://wa.me/962787065083" target="_blank" rel="noopener" class="wa" data-i18n="whatsappFloat">تواصل واتساب</a>
 
+<script src="locales.js"></script>
 <script>
 const WHATSAPP_NUMBER = "962787065083";
-function localMedia(url){if(typeof url!=="string")return url;const prefix="https://jordantaxitours.netlify.app/";if(url.startsWith(prefix+"images/"))return "./"+url.slice(prefix.length);if(url.startsWith("/images/"))return "."+url;return url;}
+function localMedia(url){if(typeof url!=="string")return url;const prefix="https://jordantaxitours.netlify.app/";if(url.startsWith(prefix+"images/"))return new URL(url.slice(prefix.length),new URL(document.documentElement.dataset.locale?"../":"./",location.href)).href;if(url.startsWith("/images/"))return new URL(url.slice(1),new URL(document.documentElement.dataset.locale?"../":"./",location.href)).href;return url;}
 const REPO_RAW = "https://raw.githubusercontent.com/Yazan-Arekat/jordan-trips/main/";
 
 const translations = {
@@ -557,20 +558,29 @@ const $ = id => document.getElementById(id);
 const videoEl = $("programVideo"), muteBtn = $("muteToggle"), selectEl = $("program");
 
 function readLang(){
-  const requested=new URLSearchParams(location.search).get("lang");if(requested==="ar"||requested==="en")return requested;
+  const requested=new URLSearchParams(location.search).get("lang");if(requested==="ar"||requested==="en")return requested;if(window.JTT_DICT[requested]||document.documentElement.dataset.locale)return "en";
   try{ const saved=localStorage.getItem("jtt-language"); if(saved==="ar"||saved==="en") return saved; }catch(_){}
   return (navigator.language||"ar").startsWith("ar") ? "ar" : "en";
 }
 let currentLanguage = readLang();
 let activeIndex = 0;
 let latestOfferBanner = null;
-const t = key => translations[currentLanguage][key] || key;
+const chosenLocale=new URLSearchParams(location.search).get("lang")||document.documentElement.dataset.locale||(()=>{try{return localStorage.getItem("jtt-ui-language")}catch(_){return null}})();
+let uiLocale=window.JTT_DICT[chosenLocale]?chosenLocale:currentLanguage;
+const localeDict=()=>window.JTT_DICT[uiLocale]||{};
+const L=(key,fallback=key)=>localeDict()[key]||fallback;
+const t=key=>L(key,translations[currentLanguage][key]||key);
+const SITE_BASE=new URL(document.documentElement.dataset.locale?"../":"./",location.href);
+const localizedPath=(page,anchor="")=>new URL((uiLocale==="en"?"":uiLocale+"/")+page+"/"+anchor,SITE_BASE).href;
+
+$("jttLanguage").value=uiLocale;
+$("jttLanguage").addEventListener("change",()=>{const code=$("jttLanguage").value;try{localStorage.setItem("jtt-language",code==="ar"?"ar":"en");localStorage.setItem("jtt-ui-language",code);}catch(_){} const u=new URL(window.JTT_DICT[code]?code+"/":"./",SITE_BASE);u.search=location.search;u.searchParams.set("lang",code);u.hash=location.hash;location.href=u.href;});
 const film = $("heroFilm"), filmToggle = $("filmToggle");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 if(reducedMotion.matches){videoEl.autoplay=false;videoEl.controls=true;}
 let filmFailed = false;
 let smartReady=false; let importedPlanReady=false; let manualFilmPause=false;
-function filmLabel(){filmToggle.textContent = currentLanguage === "ar" ? (film.paused ? "تشغيل الفيديو" : "إيقاف الفيديو") : (film.paused ? "Play film" : "Pause film");}
+function filmLabel(){filmToggle.textContent = currentLanguage === "ar" ? (film.paused ? "تشغيل الفيديو" : "إيقاف الفيديو") : (film.paused ? L("Play film") : L("Pause film"));}
 film.src = REPO_RAW + "WadiRum.mp4";
 film.addEventListener("error",()=>{filmFailed=true;film.hidden=true;film.style.display="none";filmToggle.hidden=true;filmToggle.style.display="none";});
 film.addEventListener("play",filmLabel);film.addEventListener("pause",filmLabel);
@@ -593,11 +603,11 @@ function renderTabsAndSelect(){
     const tab=document.createElement("button");
     tab.type="button";
     tab.className="tab";
-    tab.textContent=prog.tab[currentLanguage];
+    tab.textContent=L(prog.tab[currentLanguage]);
     tab.setAttribute("role","tab");
     tab.addEventListener("click",()=>setActiveProgram(i));
     $("programTabs").appendChild(tab);
-    selectEl.add(new Option(prog.title[currentLanguage],prog.id));
+    selectEl.add(new Option(L(prog.title[currentLanguage]),prog.id));
   });
   selectEl.add(new Option(t("customOption"),"custom"));
 }
@@ -609,11 +619,11 @@ function setActiveProgram(index,syncForm=true){
     tab.classList.toggle("active",i===activeIndex);
     tab.setAttribute("aria-selected",i===activeIndex);
   });
-  $("programDuration").textContent=prog.duration[currentLanguage];
-  $("programTitle").textContent=prog.title[currentLanguage];
-  $("programDesc").textContent=prog.desc[currentLanguage];
+  $("programDuration").textContent=L(prog.duration[currentLanguage]);
+  $("programTitle").textContent=L(prog.title[currentLanguage]);
+  $("programDesc").textContent=L(prog.desc[currentLanguage]);
   $("programHighlights").replaceChildren(...prog.highlights[currentLanguage].map(item=>{
-    const li=document.createElement("li"); li.textContent=item; return li;
+    const li=document.createElement("li"); li.textContent=L(item); return li;
   }));
 
   // The airport program must not show the Petra clip
@@ -634,27 +644,27 @@ function setActiveProgram(index,syncForm=true){
 function toggleFlight(){ const airport=selectEl.value==="airport",custom=selectEl.value==="custom"; for(const [group,field,show] of [["flightGroup","flight",airport],["airportNamesGroup","airportNames",airport],["dropoffGroup","dropoff",airport],["customGroup","customDetails",custom]]){ $(group).hidden=!show; $(field).required=show; $(field).disabled=!show; } if(smartReady)updateFleetFit(); }
 
 function updateLanguage(){
-  document.documentElement.lang=currentLanguage;
+  document.documentElement.lang=uiLocale;
   document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
-  document.title=currentLanguage==="ar"?"Jordan Taxi Tours | رحلات الأردن الخاصة واستقبال المطار":"Jordan Taxi Tours | Private Tours & Airport Transfers";
+  document.title=window.JTT_DICT[uiLocale]?"Jordan Taxi Tours | "+L("heroTitle"):currentLanguage==="ar"?"Jordan Taxi Tours | رحلات الأردن الخاصة واستقبال المطار":"Jordan Taxi Tours | Private Tours & Airport Transfers";
   $("languageToggle").textContent=currentLanguage==="ar"?"EN":"عربي";
   document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.dataset.i18n); });
   document.querySelectorAll("#tourPageLinks [data-ar]").forEach(el=>{el.textContent=el.dataset[currentLanguage];if(el.dataset.tourPage)el.href=(currentLanguage==="ar"?"./ar/":"./")+el.dataset.tourPage+"/";});
-  document.querySelectorAll("[data-discover-link]").forEach(el=>{el.href=(currentLanguage==="ar"?"./ar/discover/":"./discover/")+(el.hasAttribute("data-planner")?"#planner":"");});
+  document.querySelectorAll("[data-discover-link]").forEach(el=>{el.href=localizedPath("discover",el.hasAttribute("data-planner")?"#planner":"");});
   if(importedPlanReady)updateImportedPlan();
   $("pickup").placeholder=t("pickupPlaceholder");
   $("notes").placeholder=t("notesPlaceholder");
   const chosen=selectEl.value;
   renderTabsAndSelect();
   setActiveProgram(activeIndex);
-  if(chosen){ if(chosen.startsWith("destination:")){const d=destinationDefaults.find(x=>"destination:"+x.id===chosen);if(d)selectEl.add(new Option(d[currentLanguage],chosen));} selectEl.value=chosen; toggleFlight(); }
+  if(chosen){ if(chosen.startsWith("destination:")){const d=destinationDefaults.find(x=>"destination:"+x.id===chosen);if(d)selectEl.add(new Option(L(d[currentLanguage]),chosen));} selectEl.value=chosen; toggleFlight(); }
   applyOfferBanner();
   filmLabel();
   $("menuToggle").setAttribute("aria-label",currentLanguage==="ar"?"القائمة":"Menu");
 }
 
 $("languageToggle").addEventListener("click",()=>{
-  currentLanguage=currentLanguage==="ar"?"en":"ar";
+  currentLanguage=currentLanguage==="ar"?"en":"ar";uiLocale=currentLanguage;
   try{ localStorage.setItem("jtt-language",currentLanguage); }catch(_){}
   updateLanguage();
 });
@@ -700,7 +710,7 @@ $("bookingForm").addEventListener("submit",event=>{
     ["messageFlight",program.id==="airport"?$("flight").value.trim():""],
     ["messageNotes",$("notes").value.trim()]
   ];
-  const message=t("messageGreeting")+"\n\n"+rows.filter(r=>r[1]).map(r=>`• ${t(r[0])}: ${r[1]}`).join("\n")+"\n\nJordan Taxi Tours";
+  const mt=k=>translations[currentLanguage][k]||k;const message=mt("messageGreeting")+"\n\n"+rows.filter(r=>r[1]).map(r=>`• ${mt(r[0])}: ${r[1]}`).join("\n")+"\n\nJordan Taxi Tours";
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank","noopener");
 });
 
@@ -711,9 +721,9 @@ const reviews = [["Nicolette Uscocovich", "خدمة رائعة! كان رامي 
 let googleRating={score:5,count:252};
 function renderReviews(){
  const ar=currentLanguage==='ar';
- $('reviewHeading').textContent=ar?'ماذا يقول ضيوفنا؟':'What Our Guests Say';
- $('reviewSub').textContent=ar?'تجارب مختارة من تقييمات زبائننا على Google':'Selected guest experiences from Google reviews';
- $('reviewAll').textContent=ar?'عرض التقييمات وإضافة تقييم على Google':'Read or leave a Google review';
+ $('reviewHeading').textContent=ar?'ماذا يقول ضيوفنا؟':L('What Our Guests Say');
+ $('reviewSub').textContent=ar?'تجارب مختارة من تقييمات زبائننا على Google':L('Selected guest experiences from Google reviews');
+ $('reviewAll').textContent=ar?'عرض التقييمات وإضافة تقييم على Google':L('Read or leave a Google review');
  for(const id of ['hotelRating','reviewsRating']){const el=$(id);el.querySelector('.gs-score').textContent=Number(googleRating.score).toFixed(1)+' / 5.0';el.querySelector('.gs-count').textContent=googleRating.count+(ar?' تقييم على Google':' Google reviews');}
  const grid=$('reviewGrid');
  if(grid.children.length!==reviews.length) grid.replaceChildren();
@@ -734,14 +744,14 @@ const fleetDefaults=[
 {id:'sedan',ar:'سيدان مريحة',en:'Comfort Sedan',descAr:'مثالية للأفراد والأزواج والرحلات الخاصة، بمقاعد مريحة وتكييف.',descEn:'Ideal for solo travelers and couples, with comfortable seating and air conditioning.',seats:3,bags:3,image:'https://jordantaxitours.netlify.app/images/sedan.jpg'},
 {id:'suv',ar:'دفع رباعي عائلية',en:'Family SUV',descAr:'مساحة أوسع وراحة إضافية للعائلات والرحلات الطويلة.',descEn:'Extra space and comfort for families and longer journeys.',seats:4,bags:4,image:'https://jordantaxitours.netlify.app/images/suv.jpg'},
 {id:'minivan',ar:'ميني فان',en:'Premium Minivan',descAr:'مناسبة للعائلات الكبيرة والمجموعات، بمساحة رحبة للركاب والأمتعة.',descEn:'A spacious choice for larger families and groups, with room for passengers and luggage.',seats:7,bags:7,image:'https://jordantaxitours.netlify.app/images/minivan.jpg'}];
-function renderFleet(){const ar=currentLanguage==='ar',grid=$('fleetGrid'),select=$('fleetChoice'),chosen=select.value;grid.replaceChildren();select.replaceChildren(new Option(t('fitNoPreference'),''));for(const c of config.fleet||fleetDefaults){const card=document.createElement('article');card.className='fleet-card';card.innerHTML='<div class="fleet-media"></div><div class="fleet-body"><h3></h3><div class="fleet-spec"></div><p></p><a class="btn" href="#booking"></a></div>';const media=card.querySelector('.fleet-media');const placeholder=()=>{const shapes={sedan:['M10 65 L20 48 L47 43 L68 23 L116 23 L142 44 L173 51 L185 65 L185 78 L10 78 Z','M55 43 L72 28 L94 28 L94 43 Z M100 28 L113 28 L133 43 L100 43 Z'],suv:['M10 78 L15 35 L31 22 L132 22 L155 45 L180 53 L188 78 Z','M25 30 L54 30 L54 45 L22 45 Z M61 30 L94 30 L94 45 L61 45 Z M101 30 L128 30 L145 45 L101 45 Z'],minivan:['M10 78 L18 25 L30 15 L137 15 L159 48 L182 58 L190 78 Z','M29 23 L61 23 L61 45 L25 45 Z M68 23 L100 23 L100 45 L68 45 Z M107 23 L132 23 L147 45 L107 45 Z']};const [body,windows]=shapes[c.id]||shapes.sedan;media.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" aria-hidden="true"><rect width="200" height="110" fill="#f8f8f6"/><ellipse cx="100" cy="89" rx="90" ry="5" fill="#e7e9e7"/><path d="${body}" fill="#dce0de" stroke="#34473f" stroke-width="1.6"/><path d="${windows}" fill="#929f99"/><path d="M65 49 V72 M106 49 V72 M72 53 H81 M113 53 H122" stroke="#34473f" fill="none"/><circle cx="43" cy="76" r="14" fill="#34473f"/><circle cx="151" cy="76" r="14" fill="#34473f"/><circle cx="43" cy="76" r="7" fill="#f8f8f6"/><circle cx="151" cy="76" r="7" fill="#f8f8f6"/></svg>`;media.classList.add('fleet-placeholder');};placeholder();const imageUrl=c.image||fleetDefaults.find(v=>v.id===c.id)?.image;if(imageUrl){const img=new Image();img.alt=c[ar?'ar':'en'];img.loading='lazy';img.onerror=placeholder;img.src=localMedia(imageUrl);media.classList.remove('fleet-placeholder');media.replaceChildren(img);}card.querySelector('h3').textContent=c[ar?'ar':'en'];card.querySelector('.fleet-spec').textContent=ar?`♙ ${c.seats} ركاب  •  ▣ ${c.bags} حقائب`:`♙ ${c.seats} passengers  •  ▣ ${c.bags} bags`;card.querySelector('p').textContent=c[ar?'descAr':'descEn'];const a=card.querySelector('a');a.textContent=ar?'احجز هذه السيارة':'Book this vehicle';a.onclick=()=>{select.value=c.id;updateFleetFit();};select.add(new Option(c[ar?'ar':'en'],c.id));grid.append(card);}select.value=chosen||'';if(smartReady)updateFleetFit();}
+function renderFleet(){const ar=currentLanguage==='ar',grid=$('fleetGrid'),select=$('fleetChoice'),chosen=select.value;grid.replaceChildren();select.replaceChildren(new Option(t('fitNoPreference'),''));for(const c of config.fleet||fleetDefaults){const card=document.createElement('article');card.className='fleet-card';card.innerHTML='<div class="fleet-media"></div><div class="fleet-body"><h3></h3><div class="fleet-spec"></div><p></p><a class="btn" href="#booking"></a></div>';const media=card.querySelector('.fleet-media');const placeholder=()=>{const shapes={sedan:['M10 65 L20 48 L47 43 L68 23 L116 23 L142 44 L173 51 L185 65 L185 78 L10 78 Z','M55 43 L72 28 L94 28 L94 43 Z M100 28 L113 28 L133 43 L100 43 Z'],suv:['M10 78 L15 35 L31 22 L132 22 L155 45 L180 53 L188 78 Z','M25 30 L54 30 L54 45 L22 45 Z M61 30 L94 30 L94 45 L61 45 Z M101 30 L128 30 L145 45 L101 45 Z'],minivan:['M10 78 L18 25 L30 15 L137 15 L159 48 L182 58 L190 78 Z','M29 23 L61 23 L61 45 L25 45 Z M68 23 L100 23 L100 45 L68 45 Z M107 23 L132 23 L147 45 L107 45 Z']};const [body,windows]=shapes[c.id]||shapes.sedan;media.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" aria-hidden="true"><rect width="200" height="110" fill="#f8f8f6"/><ellipse cx="100" cy="89" rx="90" ry="5" fill="#e7e9e7"/><path d="${body}" fill="#dce0de" stroke="#34473f" stroke-width="1.6"/><path d="${windows}" fill="#929f99"/><path d="M65 49 V72 M106 49 V72 M72 53 H81 M113 53 H122" stroke="#34473f" fill="none"/><circle cx="43" cy="76" r="14" fill="#34473f"/><circle cx="151" cy="76" r="14" fill="#34473f"/><circle cx="43" cy="76" r="7" fill="#f8f8f6"/><circle cx="151" cy="76" r="7" fill="#f8f8f6"/></svg>`;media.classList.add('fleet-placeholder');};placeholder();const imageUrl=c.image||fleetDefaults.find(v=>v.id===c.id)?.image;if(imageUrl){const img=new Image();img.alt=c[ar?'ar':'en'];img.loading='lazy';img.onerror=placeholder;img.src=localMedia(imageUrl);media.classList.remove('fleet-placeholder');media.replaceChildren(img);}card.querySelector('h3').textContent=L(c[ar?'ar':'en']);card.querySelector('.fleet-spec').textContent=ar?`♙ ${c.seats} ركاب  •  ▣ ${c.bags} حقائب`:`♙ ${c.seats} ${t("fitSeats")}  •  ▣ ${c.bags} ${t("fitBags")}`;card.querySelector('p').textContent=L(c[ar?'descAr':'descEn']);const a=card.querySelector('a');a.textContent=ar?'احجز هذه السيارة':L('Book this vehicle');a.onclick=()=>{select.value=c.id;updateFleetFit();};select.add(new Option(L(c[ar?'ar':'en']),c.id));grid.append(card);}select.value=chosen||'';if(smartReady)updateFleetFit();}
 function fleetEdit(i){const c=config.fleet[i];edit('تعديل السيارة',[['ar','الاسم بالعربي',c.ar],['en','English name',c.en],['descAr','الوصف بالعربي',c.descAr],['descEn','English description',c.descEn],['seats','عدد الركاب',c.seats],['bags','عدد الحقائب',c.bags],['image','رابط الصورة HTTPS (اختياري)',c.image]],(next,v)=>{if(v.image&&!/^https:\/\//i.test(v.image))throw Error('استخدم رابط HTTPS');for(const k of ['seats','bags']){v[k]=Number(v[k]);if(!Number.isInteger(v[k])||v[k]<(k==='seats'?1:0))throw Error('عدد غير صالح');}next.fleet[i]={...c,...v};return next;});}
 
 
 const destinationDefaults=[{"id": "jerash", "region": "north", "ar": "جرش", "en": "Jerash", "descAr": "مدينة أثرية تشتهر بشوارعها الرومانية وأعمدتها وساحاتها.", "descEn": "Explore Roman streets, columns and plazas.", "activitiesAr": ["الساحة البيضاوية", "شارع الأعمدة", "المسرح الجنوبي"], "activitiesEn": ["Oval Plaza", "Colonnaded Street", "South Theatre"], "video": "", "images": ["https://jordantaxitours.netlify.app/images/jerash1.jpg", "https://jordantaxitours.netlify.app/images/jerash2.jpg", "https://jordantaxitours.netlify.app/images/jerash3.jpg", "https://jordantaxitours.netlify.app/images/jerash4.jpg"]}, {"id": "ajloun", "region": "north", "ar": "عجلون", "en": "Ajloun", "descAr": "قلعة تاريخية وغابات وإطلالات جبلية.", "descEn": "A historic castle, forests and mountain views.", "activitiesAr": ["قلعة عجلون", "التلفريك", "غابات عجلون"], "activitiesEn": ["Ajloun Castle", "Cable car", "Ajloun forests"], "video": "", "images": ["https://jordantaxitours.netlify.app/images/ajloun1.jpg", "https://jordantaxitours.netlify.app/images/ajloun2.jpg", "https://jordantaxitours.netlify.app/images/ajloun3.jpg", "https://jordantaxitours.netlify.app/images/ajloun4.jpg"]}, {"id": "amman", "region": "central", "ar": "عمّان", "en": "Amman", "descAr": "اكتشف تاريخ العاصمة وأسواقها.", "descEn": "Discover the capital’s history and markets.", "activitiesAr": ["جبل القلعة", "المدرج الروماني", "وسط البلد"], "activitiesEn": ["Citadel", "Roman Theatre", "Downtown"], "video": "", "images": ["https://jordantaxitours.netlify.app/images/amman1.jpg", "https://jordantaxitours.netlify.app/images/amman2.jpg", "https://jordantaxitours.netlify.app/images/amman3.jpg"]}, {"id": "dead-sea", "region": "central", "ar": "البحر الميت", "en": "Dead Sea", "descAr": "استرخِ على شواطئ البحر الميت واستمتع بمناظره.", "descEn": "Relax by the Dead Sea and enjoy its scenery.", "activitiesAr": ["الشاطئ", "المنتجعات", "التصوير"], "activitiesEn": ["Beach", "Resorts", "Photography"], "video": "dead%20sea.mp4", "images": ["https://jordantaxitours.netlify.app/images/dead-sea1.jpg", "https://jordantaxitours.netlify.app/images/dead-sea2.jpg", "https://jordantaxitours.netlify.app/images/dead-sea3.jpg"]}, {"id": "madaba", "region": "central", "ar": "مادبا", "en": "Madaba", "descAr": "مدينة الفسيفساء والتراث.", "descEn": "A city of mosaics and heritage.", "activitiesAr": ["كنيسة الخارطة", "الفسيفساء"], "activitiesEn": ["Map Church", "Mosaics"], "video": "", "images": ["https://jordantaxitours.netlify.app/images/madaba1.jpg", "https://jordantaxitours.netlify.app/images/madaba2.jpg", "https://jordantaxitours.netlify.app/images/madaba3.jpg"]}, {"id": "nebo", "region": "central", "ar": "جبل نيبو", "en": "Mount Nebo", "descAr": "موقع تاريخي بإطلالات واسعة.", "descEn": "A historic site with sweeping views.", "activitiesAr": ["الموقع التاريخي", "الإطلالات"], "activitiesEn": ["Historic site", "Viewpoints"], "video": "", "images": ["https://jordantaxitours.netlify.app/images/nebo1.jpg", "https://jordantaxitours.netlify.app/images/nebo2.jpg", "https://jordantaxitours.netlify.app/images/nebo3.jpg"]}, {"id": "petra", "region": "south", "ar": "البترا", "en": "Petra", "descAr": "المدينة الوردية المنحوتة في الصخر.", "descEn": "Discover the rose-red rock-cut city.", "activitiesAr": ["السيق", "الخزنة", "المعالم الأثرية"], "activitiesEn": ["Siq", "Treasury", "Ancient monuments"], "video": "petra.mp4", "images": ["https://jordantaxitours.netlify.app/images/petra1.jpg", "https://jordantaxitours.netlify.app/images/petra2.jpg", "https://jordantaxitours.netlify.app/images/petra3.jpg"]}, {"id": "wadi-rum", "region": "south", "ar": "وادي رم", "en": "Wadi Rum", "descAr": "صحراء ساحرة وجبال رملية شاهقة.", "descEn": "Spectacular desert and sandstone mountains.", "activitiesAr": ["جولة جيب اختيارية", "غروب الشمس", "المخيمات"], "activitiesEn": ["Optional jeep tour", "Sunset", "Camps"], "video": "WadiRum.mp4", "images": ["https://jordantaxitours.netlify.app/images/wadi-rum1.jpg", "https://jordantaxitours.netlify.app/images/wadi-rum2.jpg", "https://jordantaxitours.netlify.app/images/wadi-rum3.jpg"]}, {"id": "dana", "region": "south", "ar": "محمية ضانا", "en": "Dana Reserve", "descAr": "طبيعة جبلية ووديان ومسارات للمشي.", "descEn": "Mountain landscapes, valleys and hiking trails.", "activitiesAr": ["قرية ضانا", "مسارات حسب التوفر", "الإطلالات"], "activitiesEn": ["Dana village", "Trails subject to availability", "Viewpoints"], "video": "", "images": ["https://jordantaxitours.netlify.app/images/dana1.jpg", "https://jordantaxitours.netlify.app/images/dana2.jpg", "https://jordantaxitours.netlify.app/images/dana3.jpg"]}, {"id": "aqaba", "region": "south", "ar": "العقبة", "en": "Aqaba", "descAr": "مدينة ساحلية على البحر الأحمر.", "descEn": "A coastal city on the Red Sea.", "activitiesAr": ["الشواطئ", "السنوركل اختيارياً", "الواجهة البحرية"], "activitiesEn": ["Beaches", "Optional snorkeling", "Waterfront"], "video": "", "images": ["https://jordantaxitours.netlify.app/images/aqaba1.jpg", "https://jordantaxitours.netlify.app/images/aqaba2.jpg", "https://jordantaxitours.netlify.app/images/aqaba3.jpg"]}];
 Object.assign(translations.ar,{navDestinations:'الوجهات',destHeading:'اكتشف الأردن',destIntro:'اختر وجهتك لتشاهد التفاصيل وتحجز رحلتك الخاصة.',discoverNav:'اكتشف الأردن',discoverIntro:'اختر الوجهات التي ترغب بزيارتها، وصمّم برنامجك يومًا بيوم.',discoverOpen:'اكتشف الأردن وخطط رحلتك'});Object.assign(translations.en,{navDestinations:'Explore Jordan',destHeading:'Explore Jordan',destIntro:'Choose a destination to explore details and book your private tour.',discoverNav:'Explore Jordan',discoverIntro:'Choose the places you want to visit and create your own day-by-day itinerary.',discoverOpen:'Explore Jordan & plan your trip'});
 function destinations(){return (config.destinations||destinationDefaults).map(d=>({...d,images:d.images?.length?d.images:(destinationDefaults.find(x=>x.id===d.id)?.images||[])}));}
-function destName(d){return d[currentLanguage];}
+function destName(d){return L(d[currentLanguage]);}
 function destMedia(d,el,full=false){
  const ar=currentLanguage==='ar', urls=d.images||[];
  if(urls.length){const img=new Image();img.alt=destName(d);img.loading='lazy';let i=0;img.src=localMedia(urls[0]);el.append(img);
@@ -749,7 +759,7 @@ function destMedia(d,el,full=false){
  }
  if(d.video&&(full||!urls.length)){const v=document.createElement('video');v.src=REPO_RAW+d.video;v.preload='metadata';v.muted=true;v.playsInline=true;v.controls=full;el.append(v);}else if(!urls.length){el.textContent=ar?'صور الوجهة قريباً':'Destination photos coming soon';}
 }
-function renderDestinations(){const ar=currentLanguage==='ar',root=$('destGrid');root.replaceChildren();for(const [region,a,e] of [['north','شمال الأردن','Northern Jordan'],['central','وسط الأردن','Central Jordan'],['south','جنوب الأردن','Southern Jordan']]){const h=document.createElement('h3');h.className='dest-region';h.textContent=ar?a:e;const grid=document.createElement('div');grid.className='dest-grid';for(const d of destinations().filter(x=>x.region===region)){const card=document.createElement('article');card.className='dest-card';card.dataset.dest=d.id;const b=document.createElement('button');b.type='button';b.className='dest-open';const media=document.createElement('div');media.className='dest-media';destMedia(d,media);const body=document.createElement('div');body.className='dest-body';const title=document.createElement('h3');title.textContent=destName(d);const p=document.createElement('p');p.textContent=ar?d.descAr:d.descEn;const more=document.createElement('span');more.textContent=ar?'اكتشف الرحلة ←':'Explore tour →';body.append(title,p,more);b.append(media,body);b.onclick=()=>openDestination(d);card.append(b);if(destinationDefaults.some(x=>x.id===d.id)){const link=document.createElement("a");link.className="dest-page-link";link.href=(ar?"./ar/":"./")+d.id+"/";link.textContent=ar?"تفاصيل الرحلة الكاملة":"Full tour details";card.append(link);}grid.append(card);}root.append(h,grid);}const selected=selectEl.value;for(const d of destinations()){const id='destination:'+d.id;if(!Array.from(selectEl.options).some(o=>o.value===id))selectEl.add(new Option(destName(d),id));}if(Array.from(selectEl.options).some(o=>o.value===selected))selectEl.value=selected;}
+function renderDestinations(){const ar=currentLanguage==='ar',root=$('destGrid');root.replaceChildren();for(const [region,a,e] of [['north','شمال الأردن','Northern Jordan'],['central','وسط الأردن','Central Jordan'],['south','جنوب الأردن','Southern Jordan']]){const h=document.createElement('h3');h.className='dest-region';h.textContent=ar?a:e;const grid=document.createElement('div');grid.className='dest-grid';for(const d of destinations().filter(x=>x.region===region)){const card=document.createElement('article');card.className='dest-card';card.dataset.dest=d.id;const b=document.createElement('button');b.type='button';b.className='dest-open';const media=document.createElement('div');media.className='dest-media';destMedia(d,media);const body=document.createElement('div');body.className='dest-body';const title=document.createElement('h3');title.textContent=destName(d);const p=document.createElement('p');p.textContent=ar?d.descAr:d.descEn;const more=document.createElement('span');more.textContent=ar?'اكتشف الرحلة ←':'Explore tour →';body.append(title,p,more);b.append(media,body);b.onclick=()=>openDestination(d);card.append(b);if(destinationDefaults.some(x=>x.id===d.id)){const link=document.createElement("a");link.className="dest-page-link";link.href=localizedPath(d.id);link.textContent=ar?"تفاصيل الرحلة الكاملة":"Full tour details";card.append(link);}grid.append(card);}root.append(h,grid);}const selected=selectEl.value;for(const d of destinations()){const id='destination:'+d.id;if(!Array.from(selectEl.options).some(o=>o.value===id))selectEl.add(new Option(destName(d),id));}if(Array.from(selectEl.options).some(o=>o.value===selected))selectEl.value=selected;}
 function openDestination(d){const ar=currentLanguage==='ar',dlg=$('destDialog');dlg.replaceChildren();const close=document.createElement('button');close.className='btn ghost dest-close';close.textContent='×';close.setAttribute('aria-label',ar?'إغلاق':'Close');close.onclick=()=>dlg.close();const h=document.createElement('h2');h.textContent=destName(d);const gallery=document.createElement('div');gallery.className='dest-gallery';destMedia(d,gallery,true);const p=document.createElement('p');p.textContent=ar?d.descAr:d.descEn;const ul=document.createElement('ul');for(const a of (ar?d.activitiesAr:d.activitiesEn)){const li=document.createElement('li');li.textContent=a;ul.append(li);}const note=document.createElement('p');note.textContent=ar?'سيارة خاصة مكيفة • استقبال من الفندق • برنامج مرن حسب الطلب. الأنشطة الاختيارية حسب التوفر والاتفاق.':'Private air-conditioned vehicle • Hotel pickup • Flexible itinerary. Optional activities subject to availability and agreement.';const book=document.createElement('button');book.className='btn';book.textContent=ar?'احجز هذه الرحلة':'Book this tour';book.onclick=()=>{selectEl.value='destination:'+d.id;toggleFlight();dlg.close();$('booking').scrollIntoView();};dlg.append(close,h,gallery,p,ul,note,book);dlg.showModal();}
 $('destDialog').addEventListener('close',()=>{$('destDialog').querySelectorAll('video').forEach(v=>v.pause());});
 function destinationEdit(id){const d=destinations().find(x=>x.id===id);edit('تعديل الوجهة',[['ar','العربية',d.ar],['en','English',d.en],['descAr','الوصف',d.descAr],['descEn','Description',d.descEn],['activitiesAr','الأنشطة (كل سطر نشاط)',d.activitiesAr.join('\n')],['activitiesEn','Activities (one per line)',d.activitiesEn.join('\n')],['images','روابط الصور HTTPS (كل سطر رابط)',d.images.join('\n')]],(c,v)=>{const images=v.images.split('\n').map(x=>x.trim()).filter(Boolean);if(images.some(x=>!/^https:\/\//i.test(x)))throw Error('HTTPS only');c.destinations=destinations().map(x=>x.id===id?{...x,...v,images,activitiesAr:v.activitiesAr.split('\n').filter(Boolean),activitiesEn:v.activitiesEn.split('\n').filter(Boolean)}:x);return c;});}
@@ -765,7 +775,7 @@ function fleetFitState(){
  const selected=fleet.find(c=>c.id===choice);
  return {valid,recommended,selected,invalid:valid&&!!choice&&!fits(selected)};
 }
-function carName(c){return c?.[currentLanguage]||"";}
+function carName(c){return L(c?.[currentLanguage]||"");}
 function bookingVehicleText(){const f=fleetFitState();return f.selected?carName(f.selected):f.recommended?t("fitAuto")+": "+carName(f.recommended):t("fitGroupMessage");}
 function updateFleetFit(){
  const f=fleetFitState(),box=$("fleetFit"),heading=$("fleetFitTitle"),copy=$("fleetFitText"),button=$("fleetFitUse"),select=$("fleetChoice");
