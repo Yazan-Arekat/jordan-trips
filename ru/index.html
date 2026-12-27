@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10162a">
-<meta name="description" content="Откройте Петру, Вади-Рам и Мёртвое море с частными турами и трансферами из Аммана.">
+<meta name="description" content="Откройте Иорданию с личными англоговорящими водителями, трансферами из аэропорта, комфортными авто и индивидуальными турами в Петру, Вади-Рам и к Мёртвому морю.">
 <meta property="og:title" content="Jordan Taxi Tours | Private Tours & Airport Transfers">
-<meta property="og:description" content="Explore Petra, Wadi Rum and the Dead Sea with private English-speaking drivers, fixed prices, airport transfers and flexible itineraries.">
+<meta property="og:description" content="Откройте Иорданию с личными англоговорящими водителями, трансферами из аэропорта, комфортными авто и индивидуальными турами в Петру, Вади-Рам и к Мёртвому морю.">
 <meta property="og:type" content="website">
 <title>Jordan Taxi Tours | Иордания за пределами привычного</title>
 <link rel="canonical" href="https://jordantaxitours.netlify.app/ru/">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://jordantaxitours.netlify.app/logo.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Jordan Taxi Tours | Private Tours & Airport Transfers">
-<meta name="twitter:description" content="Explore Petra, Wadi Rum and the Dead Sea with private English-speaking drivers, fixed prices, airport transfers and flexible itineraries.">
+<meta name="twitter:description" content="Откройте Иорданию с личными англоговорящими водителями, трансферами из аэропорта, комфортными авто и индивидуальными турами в Петру, Вади-Рам и к Мёртвому морю.">
 <meta name="twitter:image" content="https://jordantaxitours.netlify.app/logo.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Jordan Taxi Tours", "url": "https://jordantaxitours.netlify.app/", "image": "https://jordantaxitours.netlify.app/logo.jpg", "telephone": "+962787065083", "description": "Explore Petra, Wadi Rum and the Dead Sea with private English-speaking drivers, fixed prices, airport transfers and flexible itineraries.", "areaServed": {"@type": "Country", "name": "Jordan"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Private tours and transfers", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Petra private tours"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wadi Rum private tours"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dead Sea private tours"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Amman airport transfers"}}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Jordan Taxi Tours", "url": "https://jordantaxitours.netlify.app/", "image": "https://jordantaxitours.netlify.app/logo.jpg", "telephone": "+962787065083", "description": "Откройте Иорданию с личными англоговорящими водителями, трансферами из аэропорта, комфортными авто и индивидуальными турами в Петру, Вади-Рам и к Мёртвому морю.", "areaServed": {"@type": "Country", "name": "Jordan"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Private tours and transfers", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Petra private tours"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wadi Rum private tours"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dead Sea private tours"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Amman airport transfers"}}]}}</script>
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310162a'/%3E%3Cpath d='M6 48 24 22l10 13 8-9 16 22z' fill='%23d9775a'/%3E%3Ccircle cx='46' cy='16' r='6' fill='%23efc98b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -643,7 +643,16 @@ function setActiveProgram(index,syncForm=true){
 
 function toggleFlight(){ const airport=selectEl.value==="airport",custom=selectEl.value==="custom"; for(const [group,field,show] of [["flightGroup","flight",airport],["airportNamesGroup","airportNames",airport],["dropoffGroup","dropoff",airport],["customGroup","customDetails",custom]]){ $(group).hidden=!show; $(field).required=show; $(field).disabled=!show; } if(smartReady)updateFleetFit(); }
 
+const seoDescriptions = Object.freeze({"en": "Explore Jordan with private English-speaking drivers, airport transfers, comfortable vehicles, and customized tours to Petra, Wadi Rum and the Dead Sea.", "ar": "اكتشف الأردن مع سائقين خاصين يتحدثون الإنجليزية، واستقبال المطار، وسيارات مريحة، ورحلات مصممة حسب طلبك إلى البترا ووادي رم والبحر الميت.", "de": "Entdecken Sie Jordanien mit englischsprachigen Privatfahrern, Flughafentransfers, komfortablen Fahrzeugen und individuellen Touren nach Petra, Wadi Rum und zum Toten Meer.", "fr": "Découvrez la Jordanie avec des chauffeurs privés anglophones, des transferts aéroport, des véhicules confortables et des circuits sur mesure à Pétra, au Wadi Rum et à la mer Morte.", "it": "Scopri la Giordania con autisti privati anglofoni, transfer aeroportuali, veicoli confortevoli e tour su misura a Petra, Wadi Rum e al Mar Morto.", "es": "Descubre Jordania con conductores privados de habla inglesa, traslados al aeropuerto, vehículos cómodos y tours a medida a Petra, Wadi Rum y el mar Muerto.", "tr": "Ürdün’ü İngilizce konuşan özel şoförler, havalimanı transferleri, konforlu araçlar ve Petra, Vadi Rum ile Ölü Deniz’e özel turlarla keşfedin.", "ru": "Откройте Иорданию с личными англоговорящими водителями, трансферами из аэропорта, комфортными авто и индивидуальными турами в Петру, Вади-Рам и к Мёртвому морю."});
+function updateSeoDescription(){
+  const description=seoDescriptions[uiLocale]||seoDescriptions.en;
+  for(const selector of ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]']){const tag=document.querySelector(selector);if(tag)tag.content=description;}
+  const structured=document.querySelector('script[type="application/ld+json"]');
+  if(structured){try{const data=JSON.parse(structured.textContent);data.description=description;structured.textContent=JSON.stringify(data);}catch(_){}}
+}
+
 function updateLanguage(){
+  updateSeoDescription();
   document.documentElement.lang=uiLocale;
   document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
   document.title=window.JTT_DICT[uiLocale]?"Jordan Taxi Tours | "+L("heroTitle"):currentLanguage==="ar"?"Jordan Taxi Tours | رحلات الأردن الخاصة واستقبال المطار":"Jordan Taxi Tours | Private Tours & Airport Transfers";
